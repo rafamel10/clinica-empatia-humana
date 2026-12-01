@@ -15,3 +15,6 @@
 *.gs
 *.md
 __pycache__
+
+# LP de cursos: publicada em outro projeto da Vercel (cursos.empatiahumana.com.br)
+/lp-cursos
