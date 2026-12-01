@@ -12,6 +12,11 @@
       "source": "/tratamentos/saude-intestinal/",
       "destination": "/tratamentos/disbiose-zero/",
       "statusCode": 301
+    },
+    {
+      "source": "/lp-cursos/:path*",
+      "destination": "https://cursos.empatiahumana.com.br/:path*",
+      "statusCode": 301
     }
   ],
   "headers": [
