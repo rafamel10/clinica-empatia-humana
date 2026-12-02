@@ -13,17 +13,49 @@
     "whatsapp_msg": "Olá! Vim pelo site e quero agendar minha avaliação gratuita.",
     "prova_linha": "Nota 5,0 no Google · leva 20 segundos, sem compromisso",
     "link2": "Ver tratamentos e valores",
-    "microprova": ["Biomédica · CRBM 1437", "+400 pacientes atendidas", "Sem cortes, sem internação"],
+    "microprova": [
+      "Biomédica · CRBM 1437",
+      "+400 pacientes atendidas",
+      "Sem cortes, sem internação"
+    ],
     "legenda_foto": "Dra. Adelaine Montel · Biomédica esteta e ozonioterapeuta · CRBM 4ª Região nº 1437"
   },
   "objetivos": {
     "titulo": "O que você quer <em>mudar</em>?",
     "sub": "Toque no seu objetivo e veja como funciona e quanto custa.",
     "cards": [
-      {"frente": "emagrecimento-e-medidas", "titulo": "Redução de medidas", "texto": "Livre-se da gordura localizada e do inchaço, sem cortes.", "link": "Quero reduzir medidas", "foto": "dra-adelaine-lipo-ozonizada", "alt": "Dra. Adelaine Montel no atendimento de contorno corporal"},
-      {"frente": "pernas-e-circulacao", "titulo": "Vasinhos (PEIM)", "texto": "Volte a usar short e saia com confiança.", "link": "Quero tratar meus vasinhos", "foto": "dra-adelaine-vasinhos-peim", "alt": "Dra. Adelaine Montel no atendimento de vasinhos"},
-      {"frente": "pele-e-rejuvenescimento", "titulo": "Pele e rejuvenescimento", "texto": "Mais viço, menos cravos e manchas mais suaves.", "link": "Quero cuidar da minha pele", "foto": "blog/limpeza-de-pele-de-quanto-em-quanto-tempo-640", "alt": "Rosto com espuma de limpeza durante uma limpeza de pele"},
-      {"frente": "saude-integrativa", "titulo": "Dor e saúde integrativa", "texto": "Combate à dor crônica e mais disposição, com ozonioterapia.", "link": "Quero aliviar minha dor", "foto": "dra-adelaine-ozonioterapia", "alt": "Dra. Adelaine Montel no atendimento de ozonioterapia"}
+      {
+        "frente": "emagrecimento-e-medidas",
+        "titulo": "Redução de medidas",
+        "texto": "Livre-se da gordura localizada e do inchaço, sem cortes.",
+        "link": "Quero reduzir medidas",
+        "foto": "ensaio/dra-corpo-inteiro-540",
+        "alt": "Dra. Adelaine Montel em pé, de braços cruzados, na clínica"
+      },
+      {
+        "frente": "pernas-e-circulacao",
+        "titulo": "Vasinhos (PEIM)",
+        "texto": "Volte a usar short e saia com confiança.",
+        "link": "Quero tratar meus vasinhos",
+        "foto": "dra-adelaine-vasinhos-peim",
+        "alt": "Dra. Adelaine Montel no atendimento de vasinhos"
+      },
+      {
+        "frente": "pele-e-rejuvenescimento",
+        "titulo": "Pele e rejuvenescimento",
+        "texto": "Mais viço, menos cravos e manchas mais suaves.",
+        "link": "Quero cuidar da minha pele",
+        "foto": "blog/limpeza-de-pele-de-quanto-em-quanto-tempo-640",
+        "alt": "Rosto com espuma de limpeza durante uma limpeza de pele"
+      },
+      {
+        "frente": "saude-integrativa",
+        "titulo": "Dor e saúde integrativa",
+        "texto": "Combate à dor crônica e mais disposição, com ozonioterapia.",
+        "link": "Quero aliviar minha dor",
+        "foto": "dra-adelaine-ozonioterapia",
+        "alt": "Dra. Adelaine Montel no atendimento de ozonioterapia"
+      }
     ],
     "link_todos": "Ver todos os procedimentos"
   },
@@ -31,11 +63,52 @@
     "titulo": "Os tratamentos <em>mais procurados</em>",
     "sub": "Preço inicial à vista. O valor do seu caso sai na avaliação gratuita.",
     "cards": [
-      {"slug": "vasinhos-e-varizes", "nome": "PEIM para vasinhos", "etiqueta": "Mais procurado", "beneficio": "Trate os vasinhos e volte a mostrar as pernas.", "indicado": "vasinhos vermelhos ou roxos nas coxas, atrás dos joelhos ou nos tornozelos.", "urgencia": "Leva semanas para clarear. Comece agora.", "botao": "Quero tratar meus vasinhos", "whatsapp_msg": "Olá! Vim pelo site e quero tratar meus vasinhos com o PEIM. Quero agendar minha avaliação gratuita."},
-      {"slug": "lipo-ozonizada", "nome": "Lipo Ozonizada", "etiqueta": "Sem cortes", "beneficio": "Gordura localizada da barriga, dos flancos e do culote tratada sem cirurgia.", "indicado": "quem treina, cuida da alimentação e ainda vê a mesma gordurinha.", "botao": "Quero reduzir medidas", "whatsapp_msg": "Olá! Vim pelo site e quero saber da Lipo Ozonizada para gordura localizada. Quero agendar minha avaliação gratuita."},
-      {"slug": "limpeza-de-pele", "nome": "Limpeza de pele", "etiqueta": "Não invasivo", "beneficio": "Tira os cravos e deixa a pele leve e com viço, em 2 horas só suas.", "indicado": "cravos, oleosidade e pele sem viço.", "botao": "Quero agendar minha limpeza", "whatsapp_msg": "Olá! Vim pelo site e quero agendar uma Limpeza de Pele. Quais horários vocês têm?"},
-      {"slug": "peeling-quimico", "nome": "Peeling químico", "etiqueta": "Não invasivo", "beneficio": "Suaviza manchas e marcas de espinha e deixa o tom mais uniforme.", "indicado": "manchas de sol, marcas de espinha e textura irregular.", "botao": "Quero tratar minhas manchas", "whatsapp_msg": "Olá! Vim pelo site e quero saber do Peeling Químico para manchas. Quero agendar minha avaliação gratuita."},
-      {"slug": "ozonioterapia", "nome": "Ozonioterapia", "etiqueta": "Para dor crônica", "beneficio": "Combate a inflamação e a dor na coluna, nos joelhos e nos ombros.", "indicado": "quem convive com dor há meses e cansou de só tomar remédio.", "botao": "Quero aliviar minha dor", "whatsapp_msg": "Olá! Vim pelo site e quero saber da Ozonioterapia para dor. Quero agendar minha avaliação gratuita."}
+      {
+        "slug": "vasinhos-e-varizes",
+        "nome": "PEIM para vasinhos",
+        "etiqueta": "Mais procurado",
+        "beneficio": "Trate os vasinhos e volte a mostrar as pernas.",
+        "indicado": "vasinhos vermelhos ou roxos nas coxas, atrás dos joelhos ou nos tornozelos.",
+        "urgencia": "Leva semanas para clarear. Comece agora.",
+        "botao": "Quero tratar meus vasinhos",
+        "whatsapp_msg": "Olá! Vim pelo site e quero tratar meus vasinhos com o PEIM. Quero agendar minha avaliação gratuita."
+      },
+      {
+        "slug": "lipo-ozonizada",
+        "nome": "Lipo Ozonizada",
+        "etiqueta": "Sem cortes",
+        "beneficio": "Gordura localizada da barriga, dos flancos e do culote tratada sem cirurgia.",
+        "indicado": "quem treina, cuida da alimentação e ainda vê a mesma gordurinha.",
+        "botao": "Quero reduzir medidas",
+        "whatsapp_msg": "Olá! Vim pelo site e quero saber da Lipo Ozonizada para gordura localizada. Quero agendar minha avaliação gratuita."
+      },
+      {
+        "slug": "limpeza-de-pele",
+        "nome": "Limpeza de pele",
+        "etiqueta": "Não invasivo",
+        "beneficio": "Tira os cravos e deixa a pele leve e com viço, em 2 horas só suas.",
+        "indicado": "cravos, oleosidade e pele sem viço.",
+        "botao": "Quero agendar minha limpeza",
+        "whatsapp_msg": "Olá! Vim pelo site e quero agendar uma Limpeza de Pele. Quais horários vocês têm?"
+      },
+      {
+        "slug": "peeling-quimico",
+        "nome": "Peeling químico",
+        "etiqueta": "Não invasivo",
+        "beneficio": "Suaviza manchas e marcas de espinha e deixa o tom mais uniforme.",
+        "indicado": "manchas de sol, marcas de espinha e textura irregular.",
+        "botao": "Quero tratar minhas manchas",
+        "whatsapp_msg": "Olá! Vim pelo site e quero saber do Peeling Químico para manchas. Quero agendar minha avaliação gratuita."
+      },
+      {
+        "slug": "ozonioterapia",
+        "nome": "Ozonioterapia",
+        "etiqueta": "Para dor crônica",
+        "beneficio": "Combate a inflamação e a dor na coluna, nos joelhos e nos ombros.",
+        "indicado": "quem convive com dor há meses e cansou de só tomar remédio.",
+        "botao": "Quero aliviar minha dor",
+        "whatsapp_msg": "Olá! Vim pelo site e quero saber da Ozonioterapia para dor. Quero agendar minha avaliação gratuita."
+      }
     ]
   },
   "campanha": {
@@ -50,11 +123,26 @@
   "comecar": {
     "titulo": "Tudo começa com uma <em>conversa</em>",
     "passos": [
-      {"titulo": "Chame no WhatsApp", "texto": "A mensagem já vai pronta e a equipe combina o seu horário."},
-      {"titulo": "Avaliação gratuita", "texto": "Em 30 minutos, a Dra. Adelaine diz o que é indicado para o seu caso e quanto custa."},
-      {"titulo": "Plano e acompanhamento", "texto": "Sessões, intervalo e valor antes de começar, e a evolução revista a cada encontro."}
+      {
+        "titulo": "Chame no WhatsApp",
+        "texto": "A mensagem já vai pronta e a equipe combina o seu horário."
+      },
+      {
+        "titulo": "Avaliação gratuita",
+        "texto": "Em 30 minutos, a Dra. Adelaine diz o que é indicado para o seu caso e quanto custa."
+      },
+      {
+        "titulo": "Plano e acompanhamento",
+        "texto": "Sessões, intervalo e valor antes de começar, e a evolução revista a cada encontro."
+      }
     ],
-    "consulta": {"titulo": "Caso metabólico ou mais complexo?", "texto": "A Consulta Estética Integrativa tem 2 horas, lê seus exames e entrega um plano por escrito.", "preco": "2 h · a partir de R$ 450", "link": "tratamentos/consulta-integrativa/", "link_texto": "Ver como é a Consulta Integrativa"},
+    "consulta": {
+      "titulo": "Caso metabólico ou mais complexo?",
+      "texto": "A Consulta Estética Integrativa tem 2 horas, lê seus exames e entrega um plano por escrito.",
+      "preco": "2 h · a partir de R$ 450",
+      "link": "tratamentos/consulta-integrativa/",
+      "link_texto": "Ver como é a Consulta Integrativa"
+    },
     "cta": "Quero minha avaliação gratuita"
   },
   "dra": {
@@ -62,7 +150,14 @@
     "titulo": "Quem vai cuidar <em>de você</em>",
     "nome": "Dra. Adelaine Montel",
     "cargo": "Biomédica esteta e ozonioterapeuta",
-    "topicos": ["CRBM 4ª Região nº 1437", "Mais de 18 anos de formada", "Pós-graduada em Nutrição Ortomolecular, com formação em análises clínicas", "Habilitação em Ozonioterapia", "Forma outros profissionais em cursos em Canaã", "Sem pressa e sem protocolo pronto: se o tratamento não for para você, ela diz."],
+    "topicos": [
+      "CRBM 4ª Região nº 1437",
+      "Mais de 18 anos de formada",
+      "Pós-graduada em Nutrição Ortomolecular, com formação em análises clínicas",
+      "Habilitação em Ozonioterapia",
+      "Forma outros profissionais em cursos em Canaã",
+      "Sem pressa e sem protocolo pronto: se o tratamento não for para você, ela diz."
+    ],
     "foto": "dra-adelaine-avaliacao-gratuita",
     "alt": "Dra. Adelaine Montel em atendimento na Clínica Empatia Humana",
     "link": "a-clinica/",
@@ -71,7 +166,11 @@
   "prova": {
     "titulo": "O que as pacientes <em>contam</em>",
     "sub": "Avaliações públicas no Google, do jeito que as pacientes escreveram.",
-    "destaque": ["Aurora F.", "Juliane A.", "Marcos Z."],
+    "destaque": [
+      "Aurora F.",
+      "Juliane A.",
+      "Marcos Z."
+    ],
     "link": "depoimentos/",
     "link_texto": "Ver todos os depoimentos"
   },
@@ -80,18 +179,67 @@
     "nota": "Vem de Parauapebas? Avise no WhatsApp e encaixamos seu horário na viagem."
   },
   "faq": [
-    {"p": "A avaliação é gratuita mesmo?", "r": "Sim. São cerca de 30 minutos com a própria Dra. Adelaine, sem custo. Você só paga se decidir fazer um tratamento, e não precisa decidir na hora."},
-    {"p": "Quanto custa?", "r": "Ozonioterapia a partir de R$ 150, limpeza de pele a partir de R$ 200, PEIM a partir de R$ 250 a sessão. A Lipo Ozonizada tem valor na avaliação. Você sabe o valor do seu plano antes de começar."},
-    {"p": "Posso parcelar?", "r": "Sim: cartão em até 10x ou PIX. As condições são confirmadas no WhatsApp."},
-    {"p": "Dói? Vou precisar de repouso?", "r": "Não tem corte nem internação. Nas aplicações com agulha fina, você sente picadas rápidas e uma ardência que passa logo. Na maioria dos casos, você volta à rotina no mesmo dia, seguindo as orientações."},
-    {"p": "Vocês atendem quem é de Parauapebas?", "r": "Sim. Muitas pacientes vêm de Parauapebas, Curionópolis e região. Avise de onde vem: em muitos casos, a avaliação e a primeira sessão ficam no mesmo dia."}
+    {
+      "p": "A avaliação é gratuita mesmo?",
+      "r": "Sim. São cerca de 30 minutos com a própria Dra. Adelaine, sem custo. Você só paga se decidir fazer um tratamento, e não precisa decidir na hora."
+    },
+    {
+      "p": "Quanto custa?",
+      "r": "Ozonioterapia a partir de R$ 150, limpeza de pele a partir de R$ 200, PEIM a partir de R$ 250 a sessão. A Lipo Ozonizada tem valor na avaliação. Você sabe o valor do seu plano antes de começar."
+    },
+    {
+      "p": "Posso parcelar?",
+      "r": "Sim: cartão em até 10x ou PIX. As condições são confirmadas no WhatsApp."
+    },
+    {
+      "p": "Dói? Vou precisar de repouso?",
+      "r": "Não tem corte nem internação. Nas aplicações com agulha fina, você sente picadas rápidas e uma ardência que passa logo. Na maioria dos casos, você volta à rotina no mesmo dia, seguindo as orientações."
+    },
+    {
+      "p": "Vocês atendem quem é de Parauapebas?",
+      "r": "Sim. Muitas pacientes vêm de Parauapebas, Curionópolis e região. Avise de onde vem: em muitos casos, a avaliação e a primeira sessão ficam no mesmo dia."
+    }
   ],
-  "blog": {"titulo": "Para entender antes de <em>decidir</em>", "link_texto": "Ir para o blog"},
+  "blog": {
+    "titulo": "Para entender antes de <em>decidir</em>",
+    "link_texto": "Ir para o blog"
+  },
   "final": {
     "rotulo": "Primeiro passo, sem compromisso",
     "titulo": "Chega de adiar: sua avaliação é <em>gratuita</em>.",
     "texto": "Em 30 minutos, a Dra. Adelaine diz o que é indicado para o seu caso e quanto custa. Segunda a sábado, das 8h às 20h.",
     "cta": "Quero minha avaliação gratuita"
   },
-  "barra": {"padrao": "Quero minha avaliação gratuita", "loja": "Consultar produtos", "contato": "Chamar no WhatsApp"}
+  "barra": {
+    "padrao": "Quero minha avaliação gratuita",
+    "loja": "Consultar produtos",
+    "contato": "Chamar no WhatsApp"
+  },
+  "hero_campanhas": {
+    "vasinho|peim|varize|perna": {
+      "h1": "Volte a usar short e saia <em>com confiança</em>.",
+      "sub": "PEIM para vasinhos com a Dra. Adelaine Montel, no Centro de Canaã. Sem cortes e sem internação. Sua avaliação é gratuita.",
+      "msg": "Olá! Vi o anúncio e quero tratar meus vasinhos com o PEIM. Quero agendar minha avaliação gratuita."
+    },
+    "lipo|gordura|medida|barriga": {
+      "h1": "Gordura localizada tratada <em>sem cortes</em>.",
+      "sub": "Lipo Ozonizada com a Dra. Adelaine Montel, no Centro de Canaã. Sem cirurgia e sem internação. Sua avaliação é gratuita.",
+      "msg": "Olá! Vi o anúncio e quero saber da Lipo Ozonizada. Quero agendar minha avaliação gratuita."
+    },
+    "pele|limpeza|mancha|melasma|cravo|peeling": {
+      "h1": "Pele leve, com <em>viço</em> e menos manchas.",
+      "sub": "Limpeza de pele e peelings com a Dra. Adelaine Montel, no Centro de Canaã. Sua avaliação é gratuita.",
+      "msg": "Olá! Vi o anúncio e quero cuidar da minha pele. Quero agendar minha avaliação gratuita."
+    },
+    "ozonio|dor|coluna|joelho": {
+      "h1": "Menos dor, mais <em>disposição</em>.",
+      "sub": "Ozonioterapia com a Dra. Adelaine Montel, no Centro de Canaã, junto com o acompanhamento do seu médico. Sua avaliação é gratuita.",
+      "msg": "Olá! Vi o anúncio e quero saber da Ozonioterapia para dor. Quero agendar minha avaliação gratuita."
+    },
+    "presente|natal|vale": {
+      "h1": "Presenteie com <em>um cuidado</em>.",
+      "sub": "Vale-presente de limpeza de pele, spa e massagem na Empatia Humana, no Centro de Canaã.",
+      "msg": "Olá! Vi o anúncio e quero dar um vale-presente da Empatia Humana."
+    }
+  }
 }

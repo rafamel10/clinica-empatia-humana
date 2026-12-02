@@ -500,9 +500,126 @@
     contar();
   }
 
+  /* Números que contam até o valor quando aparecem (sem animação para quem pede menos movimento) */
+  if ("IntersectionObserver" in w && !reduzir) {
+    var obsNum = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        obsNum.unobserve(e.target);
+        var el = e.target, alvoTxt = el.getAttribute("data-contar"), dec = alvoTxt.indexOf(",") > -1;
+        var alvo = parseFloat(alvoTxt.replace(",", ".")), pre = el.getAttribute("data-prefixo") || "", suf = el.getAttribute("data-sufixo") || "";
+        var ini = null, dur = 1200;
+        var passo = function (ts) {
+          if (ini === null) ini = ts;
+          var k = Math.min(1, (ts - ini) / dur), v = alvo * (1 - Math.pow(1 - k, 3));
+          el.textContent = pre + (dec ? v.toFixed(1).replace(".", ",") : Math.round(v)) + suf;
+          if (k < 1) requestAnimationFrame(passo);
+        };
+        requestAnimationFrame(passo);
+      });
+    }, { threshold: 0.6 });
+    d.querySelectorAll("[data-contar]").forEach(function (el) { obsNum.observe(el); });
+  }
+
+  /* Hero da home conforme a campanha do anúncio (utm_campaign, utm_content ou utm_term) */
+  (function () {
+    var hero = d.querySelector("[data-variantes]");
+    if (!hero) return;
+    var variantes;
+    try { variantes = JSON.parse(hero.getAttribute("data-variantes") || "{}"); } catch (e) { return; }
+    var o = origem().ultimo, q = new URLSearchParams(location.search);
+    var texto = [q.get("utm_campaign"), q.get("utm_content"), q.get("utm_term"), o.utm_campaign, o.utm_content, o.utm_term].filter(Boolean).join(" ")
+      .toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    if (!texto) return;
+    for (var chave in variantes) {
+      if (!Object.prototype.hasOwnProperty.call(variantes, chave)) continue;
+      if (!new RegExp(chave).test(texto)) continue;
+      var v = variantes[chave], h1 = hero.querySelector("h1"), sub = hero.querySelector(".hero__sub"), cta = hero.querySelector(".hero__acoes a[data-agendar]");
+      if (h1 && v.h1) h1.innerHTML = v.h1;
+      if (sub && v.sub) sub.textContent = v.sub;
+      if (cta && v.msg && cta.href.indexOf("https://wa.me/") === 0) cta.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(v.msg);
+      sinal("hero_variante", { variante: chave.split("|")[0] });
+      break;
+    }
+  })();
+
+  /* Minimapa: carrega o mapa sozinho quando o bloco chega perto da tela */
+  if ("IntersectionObserver" in w) {
+    var obsMapa = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        obsMapa.unobserve(e.target);
+        var b = e.target.querySelector("[data-ver-mapa]");
+        if (b) b.click();
+      });
+    }, { rootMargin: "300px 0px" });
+    d.querySelectorAll("[data-mapa]").forEach(function (m) { obsMapa.observe(m); });
+  }
+
+  /* Quiz "Descubra o tratamento ideal" */
+  (function () {
+    var quiz = d.querySelector("[data-quiz]");
+    if (!quiz) return;
+    var intro = quiz.querySelector("[data-quiz-intro]"), form = quiz.querySelector("[data-quiz-form]");
+    var passos = Array.prototype.slice.call(quiz.querySelectorAll(".quiz__passo")), barra = quiz.querySelector("[data-quiz-barra]");
+    var resultados = quiz.querySelectorAll("[data-resultado]");
+    var resp = {}, atual = 0;
+    var entra = function (el, classe) { el.classList.remove(classe); void el.offsetWidth; el.classList.add(classe); };
+    var mostra = function (k) {
+      atual = k;
+      passos.forEach(function (p, i) { p.hidden = i !== k; });
+      entra(passos[k], "quiz__passo--entra");
+      if (barra) barra.style.width = Math.round(k / passos.length * 100) + "%";
+      var b = passos[k].querySelector(".quiz__opcao");
+      if (b && b.focus) b.focus({ preventScroll: true });
+    };
+    var topo = function () { quiz.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" }); };
+    quiz.addEventListener("click", function (e) {
+      var alvo = e.target.closest ? e.target : null;
+      if (!alvo) return;
+      if (alvo.closest("[data-quiz-comecar]")) {
+        intro.hidden = true; form.hidden = false; mostra(0); topo();
+        sinal("quiz_inicio");
+        return;
+      }
+      var op = alvo.closest(".quiz__opcao");
+      if (op) {
+        var passo = op.closest(".quiz__passo");
+        passo.querySelectorAll(".quiz__opcao").forEach(function (x) { x.setAttribute("aria-pressed", String(x === op)); });
+        resp[passo.getAttribute("data-id")] = { valor: op.getAttribute("data-valor"), texto: op.textContent.trim() };
+        sinal("quiz_pergunta", { passo: atual + 1 });
+        if (atual < passos.length - 1) { setTimeout(function () { mostra(atual + 1); }, 180); return; }
+        setTimeout(function () {
+          form.hidden = true;
+          if (barra) barra.style.width = "100%";
+          var r = quiz.querySelector('[data-resultado="' + resp.queixa.valor + '"]');
+          if (!r) return;
+          r.hidden = false; entra(r, "quiz__resultado--entra");
+          var msg = "Olá! Fiz o teste no site. O que mais me incomoda: " + resp.queixa.texto.toLowerCase() +
+            (resp.tempo ? ", há " + resp.tempo.valor : "") + (resp.antes ? "; " + resp.antes.valor : "") +
+            (resp.quando ? "; quero começar: " + resp.quando.valor : "") + ". O resultado foi " + r.getAttribute("data-nome") + ". Quero agendar minha avaliação gratuita.";
+          var cta = r.querySelector("a[data-agendar]");
+          if (cta && cta.href.indexOf("https://wa.me/") === 0) cta.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(msg);
+          var h = r.querySelector("h2");
+          if (h) h.focus({ preventScroll: true });
+          topo();
+          sinal("quiz_resultado");
+        }, 180);
+        return;
+      }
+      if (alvo.closest("[data-quiz-voltar]") && atual > 0) { mostra(atual - 1); return; }
+      if (alvo.closest("[data-quiz-refazer]")) {
+        resp = {};
+        resultados.forEach(function (r) { r.hidden = true; });
+        quiz.querySelectorAll(".quiz__opcao").forEach(function (x) { x.removeAttribute("aria-pressed"); });
+        form.hidden = false; mostra(0); topo();
+      }
+    });
+  })();
+
   /* Revelar ao rolar: só o que está abaixo da primeira tela; sem JS ou com "reduzir movimento", nada some */
   if ("IntersectionObserver" in w && !reduzir) {
-    var SELETOR = ".secao .cabeca, .obj-v2 > li, .trat-v2-grade > li, .passos-v2 > li, .consulta-v2, .dra-v2__foto, .dra-v2__texto, .prova-v2__cabeca, .dep-v2 > li, .local-v2__mapa, .local-v2__texto, .perguntas details, .cards-post > li, .faixa-cta__grade > div, .cards-serv > li, .objetivos > li, .passos > li, .avaliacoes--grade > li";
+    var SELETOR = ".numeros-v2 li, .quiz-chamada__grade > *, .local-v2__duo, .secao .cabeca, .obj-v2 > li, .trat-v2-grade > li, .passos-v2 > li, .consulta-v2, .dra-v2__foto, .dra-v2__texto, .prova-v2__cabeca, .dep-v2 > li, .local-v2__mapa, .local-v2__texto, .perguntas details, .cards-post > li, .faixa-cta__grade > div, .cards-serv > li, .objetivos > li, .passos > li, .avaliacoes--grade > li";
     var limite = w.innerHeight * 0.9;
     var obsRevela = new IntersectionObserver(function (en) {
       en.forEach(function (e) {

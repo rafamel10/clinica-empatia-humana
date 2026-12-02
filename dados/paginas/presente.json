@@ -1,0 +1,28 @@
+{
+  "_leia": "Página de vale-presente. Valores vêm dos serviços (dados/servicos). Regras do vale (validade, entrega) são combinadas pelo WhatsApp: não inventar.",
+  "seo": {
+    "title": "Vale-presente em Canaã dos Carajás | Empatia Humana",
+    "description": "Dê um cuidado de presente: limpeza de pele, Toque de Spa, massagens e drenagem na Clínica Empatia Humana, no Centro de Canaã dos Carajás. Combine pelo WhatsApp."
+  },
+  "rotulo": "Vale-presente",
+  "titulo": "Presenteie com um <em>cuidado</em>.",
+  "sub": "Aniversário, Natal, Dia das Mães ou um obrigado fora de data. Você escolhe o cuidado, a equipe prepara o vale e a pessoa agenda quando quiser.",
+  "cta": "Quero presentear",
+  "whatsapp_msg": "Olá! Vim pelo site e quero dar um vale-presente da Empatia Humana. Pode me ajudar a escolher?",
+  "passos": [
+    {"titulo": "Escolha o cuidado", "texto": "Veja as sugestões abaixo ou conte para quem é, que a equipe ajuda a escolher."},
+    {"titulo": "A equipe prepara o vale", "texto": "Pelo WhatsApp, você combina o pagamento, o nome de quem vai receber e a entrega."},
+    {"titulo": "A pessoa agenda", "texto": "Quem recebe chama a clínica e marca o horário dela, no Centro de Canaã."}
+  ],
+  "sugestoes": [
+    {"slug": "toque-de-spa", "titulo": "Uma pausa para relaxar", "para": "para quem vive cuidando de todo mundo"},
+    {"slug": "massagens", "titulo": "Massagem", "para": "para quem anda com as costas pesadas"},
+    {"slug": "limpeza-de-pele", "titulo": "Pele renovada", "para": "para quem ama cuidar do rosto"},
+    {"slug": "drenagem-linfatica", "titulo": "Pernas leves", "para": "para quem passa o dia em pé ou sentada"}
+  ],
+  "faq": [
+    {"p": "Como funciona o vale-presente?", "r": "Você escolhe o cuidado e chama a clínica no WhatsApp. A equipe confirma o valor, combina o pagamento e prepara o vale com o nome de quem vai receber. Depois, a pessoa presenteada agenda o horário dela."},
+    {"p": "Posso dar um valor em vez de um cuidado específico?", "r": "Pode perguntar à equipe pelo WhatsApp: ela explica as opções e ajuda a escolher o melhor presente para cada pessoa."},
+    {"p": "Qual é a validade do vale?", "r": "A validade e as regras de uso são informadas pela equipe no momento da compra, pelo WhatsApp."}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_leia": "Quiz 'Descubra o tratamento ideal'. A primeira pergunta decide o resultado; as outras entram na mensagem do WhatsApp para a equipe já chegar sabendo do caso.",
+  "seo": {
+    "title": "Descubra o tratamento ideal para você | Empatia Humana, Canaã dos Carajás",
+    "description": "Responda 4 perguntas rápidas e veja qual tratamento faz mais sentido para o seu caso: vasinhos, gordura localizada, manchas, cravos, flacidez, dor ou saúde integrativa."
+  },
+  "rotulo": "Teste rápido · 1 minuto",
+  "titulo": "Descubra o tratamento <em>ideal para você</em>.",
+  "sub": "4 perguntas rápidas e você vê qual tratamento faz mais sentido para o seu caso, com preço inicial. No fim, a Dra. Adelaine confirma na avaliação gratuita.",
+  "comecar": "Começar o teste",
+  "perguntas": [
+    {"id": "queixa", "titulo": "O que mais te incomoda hoje?", "opcoes": [
+      {"valor": "vasinhos", "texto": "Vasinhos nas pernas"},
+      {"valor": "gordura", "texto": "Gordura localizada e medidas"},
+      {"valor": "manchas", "texto": "Manchas ou melasma"},
+      {"valor": "cravos", "texto": "Cravos, oleosidade ou acne"},
+      {"valor": "flacidez", "texto": "Flacidez ou linhas de expressão"},
+      {"valor": "dor", "texto": "Dor na coluna, joelhos ou ombros"},
+      {"valor": "cansaco", "texto": "Cansaço, inchaço ou intestino preso"}
+    ]},
+    {"id": "tempo", "titulo": "Há quanto tempo isso te incomoda?", "opcoes": [
+      {"valor": "menos de 6 meses", "texto": "Menos de 6 meses"},
+      {"valor": "de 6 meses a 2 anos", "texto": "De 6 meses a 2 anos"},
+      {"valor": "mais de 2 anos", "texto": "Mais de 2 anos"}
+    ]},
+    {"id": "antes", "titulo": "Você já fez algum tratamento para isso?", "opcoes": [
+      {"valor": "nunca tratei", "texto": "Nunca tratei"},
+      {"valor": "já tratei, mas não tive o resultado que queria", "texto": "Já tratei, mas não tive o resultado que queria"},
+      {"valor": "já tratei e quero continuar", "texto": "Já tratei e quero continuar"}
+    ]},
+    {"id": "quando", "titulo": "Quando você quer começar?", "opcoes": [
+      {"valor": "o quanto antes", "texto": "O quanto antes"},
+      {"valor": "ainda este mês", "texto": "Ainda este mês"},
+      {"valor": "só quero entender as opções", "texto": "Só quero entender as opções"}
+    ]}
+  ],
+  "resultados": {
+    "vasinhos": {"principal": "vasinhos-e-varizes", "nome": "PEIM para vasinhos", "porque": "É o tratamento indicado para vasinhos vermelhos ou roxos nas pernas: aplicação com agulha bem fina, sem cortes e sem internação.", "tambem": ["drenagem-linfatica"], "foto": "dra-adelaine-vasinhos-peim"},
+    "gordura": {"principal": "lipo-ozonizada", "nome": "Lipo Ozonizada", "porque": "Trata a gordura localizada da barriga, dos flancos e do culote em sessões, sem cirurgia.", "tambem": ["programa-reduzindo-medidas", "hidrolipoclasia"], "foto": "dra-adelaine-lipo-ozonizada"},
+    "manchas": {"principal": "peeling-quimico", "nome": "Peeling químico", "porque": "Estimula a renovação da pele para suavizar manchas e deixar o tom mais uniforme. A proteção solar diária faz parte do plano.", "tambem": ["limpeza-de-pele", "microagulhamento"], "foto": "ensaio/dra-close"},
+    "cravos": {"principal": "limpeza-de-pele", "nome": "Limpeza de pele", "porque": "Tira os cravos e controla a oleosidade em uma sessão de 2 horas, com avaliação da pele antes.", "tambem": ["peeling-quimico"], "foto": "ensaio/dra-sorriso-mesa"},
+    "flacidez": {"principal": "rejuvenescimento-e-revitalizacao-facial", "nome": "Rejuvenescimento facial", "porque": "Cuida de viço, textura e firmeza do rosto. O protocolo é escolhido na avaliação, conforme a sua pele.", "tambem": ["free-flaci", "microagulhamento"], "foto": "ensaio/dra-em-pe"},
+    "dor": {"principal": "ozonioterapia", "nome": "Ozonioterapia", "porque": "Terapia complementar para a dor na coluna, nos joelhos e nos ombros, que caminha junto com o acompanhamento do seu médico.", "tambem": ["massagens"], "foto": "dra-adelaine-ozonioterapia"},
+    "cansaco": {"principal": "consulta-integrativa", "nome": "Consulta Estética Integrativa", "porque": "São 2 horas para olhar sua história, seus exames e sua rotina, com um plano por escrito. É o melhor começo para cansaço, inchaço e intestino.", "tambem": ["disbiose-zero", "soroterapia"], "foto": "ensaio/dra-computador"}
+  }
+}
