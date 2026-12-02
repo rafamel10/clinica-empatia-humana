@@ -53,7 +53,22 @@ window.EMPATIA_BASE = "https://empatiahumana.com.br/";
       w.fbq("track", "PageView");
     }
   }
-  if (modoAviso ? escolha !== "nao" : escolha === "sim") carregar();
+  /* GTM e Pixel só depois que a página terminou de carregar (ou no primeiro toque/rolagem),
+     para não disputar a rede com o conteúdo. Eventos já empurrados no dataLayer não se perdem. */
+  function depois(fn) {
+    var feito = false;
+    var tipos = ["pointerdown", "keydown", "scroll", "touchstart"];
+    function vai() {
+      if (feito) return;
+      feito = true;
+      tipos.forEach(function (t) { w.removeEventListener(t, vai, true); });
+      fn();
+    }
+    tipos.forEach(function (t) { w.addEventListener(t, vai, { capture: true, passive: true, once: true }); });
+    function aposLoad() { setTimeout(vai, 1500); }
+    if (d.readyState === "complete") aposLoad(); else w.addEventListener("load", aposLoad);
+  }
+  if (modoAviso ? escolha !== "nao" : escolha === "sim") depois(carregar);
 
   var ouvintes = [];
   w.LP_MEDICAO = {

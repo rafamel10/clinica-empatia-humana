@@ -18,6 +18,10 @@
     {
       "source": "/(assets|saude-intestinal-e-disbiose/img)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/saude-intestinal-e-disbiose/(curso\\.css|curso\\.js|medicao\\.js)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]
 }
