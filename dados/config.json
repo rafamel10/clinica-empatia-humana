@@ -5,7 +5,7 @@
   "_agendamento_url": "Vazio = os botões de agendar abrem o WhatsApp com a mensagem da página. Quando a agenda online da Alurie for ativada, cole o link aqui.",
   "agendamento_url": "",
   "_formulario": "planilha_url: endereço do Apps Script que grava os leads (termina em /exec). gtm_id e pixel_id: IDs de medição. cookies: 'aviso' ou 'consentimento'.",
-  "planilha_url": "",
+  "planilha_url": "https://script.google.com/macros/s/AKfycbyDABfRPIiGlrl3FKf62RpGYAWL0ODpTfLBtv8lNuq--mf9JXOHP9l9e2VHZE7y3blw3w/exec",
   "email_obrigatorio": true,
   "gtm_id": "GTM-N4BXNL74",
   "pixel_id": "",
