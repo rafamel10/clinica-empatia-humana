@@ -313,3 +313,4 @@ p { margin: 0; }
 /* Pop-up aberto: a página atrás não rola; sugestão de e-mail */
 html:has(.modal[open]) { overflow: hidden; }
 .sugestao { padding: 0; border: 0; background: none; color: var(--verde-rotulo); font: 600 13px var(--sans); text-decoration: underline; cursor: pointer; }
+.campo input::placeholder { color: #9AA8A1; opacity: 1; }

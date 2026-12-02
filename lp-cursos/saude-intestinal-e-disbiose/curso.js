@@ -124,15 +124,65 @@
       comecou = true;
       sinal("inicio_formulario", { origem: "curso_" + origemAtual });
     });
+    /* Máscaras: aplica a regra ao texto e mantém o cursor no mesmo ponto da digitação */
+    var mascarar = function (campo, regra) {
+      var v = campo.value, pos = campo.selectionStart;
+      var novo = regra(v);
+      if (novo === v) return;
+      var cursor = pos == null ? novo.length : regra(v.slice(0, pos)).length;
+      campo.value = novo;
+      try { campo.setSelectionRange(cursor, cursor); } catch (e) {}
+    };
+
+    // WhatsApp: (94) 99999-9999 — o cursor acompanha os dígitos, mesmo editando no meio
     tel.addEventListener("input", function () {
-      var x = digitos(tel.value).slice(0, 11);
-      var fim = tel.selectionStart === tel.value.length;
+      var bruto = tel.value, pos = tel.selectionStart == null ? bruto.length : tel.selectionStart;
+      var todos = bruto.replace(/\D/g, ""), x = todos;
+      var comMais = /^\s*\+/.test(bruto);
+      if (comMais && x.length <= 2) return; // ainda digitando o +55
+      if ((comMais || x.length >= 12) && x.indexOf("55") === 0) x = x.slice(2); // código do país
+      x = x.replace(/^0+/, ""); // zero antes do DDD
+      var antes = Math.max(0, bruto.slice(0, pos).replace(/\D/g, "").length - (todos.length - x.length));
+      x = x.slice(0, 11);
       tel.value = mascara(x);
-      if (fim) try { tel.setSelectionRange(tel.value.length, tel.value.length); } catch (e) {}
+      var cursor = tel.value.length, n = 0;
+      if (antes < x.length) for (var i = 0; i < tel.value.length; i++) { if (/\d/.test(tel.value[i]) && ++n === antes) { cursor = i + 1; break; } }
+      if (antes === 0) cursor = tel.value.indexOf("(") === 0 ? 1 : 0;
+      try { tel.setSelectionRange(cursor, cursor); } catch (e) {}
       if (tel.getAttribute("aria-invalid")) erro(tel, "");
     });
-    nome.addEventListener("input", function () { if (nome.getAttribute("aria-invalid")) erro(nome, ""); });
-    email.addEventListener("input", function () { if (email.getAttribute("aria-invalid")) erro(email, ""); });
+
+    // Nome: só letras, espaço, hífen e apóstrofo; inicial maiúscula em cada nome (menos "da", "de", "do", "dos", "das", "e")
+    var LIGACOES = ["da", "de", "do", "das", "dos", "e", "di", "du"];
+    var regraNome = function (v) {
+      return v.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g, "").replace(/^\s+/, "").replace(/\s{2,}/g, " ")
+        .replace(/(^|[\s-])([^\s-]+)/g, function (m, sep, p) {
+          if (sep && LIGACOES.indexOf(p.toLowerCase()) > -1) return sep + p.toLowerCase();
+          return sep + p.charAt(0).toLocaleUpperCase("pt-BR") + p.slice(1);
+        });
+    };
+    nome.addEventListener("input", function () {
+      mascarar(nome, regraNome);
+      if (nome.getAttribute("aria-invalid")) erro(nome, "");
+    });
+    nome.addEventListener("blur", function () {
+      var v = nome.value.trim();
+      var semLigacoes = v.split(/\s+/).filter(function (p) { return LIGACOES.indexOf(p.toLowerCase()) < 0; }).join(" ");
+      // NOME TODO EM MAIÚSCULAS vira "Nome Todo em Maiúsculas"
+      if (semLigacoes.length > 1 && semLigacoes === semLigacoes.toLocaleUpperCase("pt-BR")) v = regraNome(v.toLocaleLowerCase("pt-BR"));
+      nome.value = v;
+    });
+
+    // E-mail: minúsculas, sem espaços nem acentos, um único @
+    var regraEmail = function (v) {
+      var x = v.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9@._+-]/g, "");
+      var i = x.indexOf("@");
+      return i < 0 ? x : x.slice(0, i + 1) + x.slice(i + 1).replace(/@/g, "");
+    };
+    email.addEventListener("input", function () {
+      mascarar(email, regraEmail);
+      if (email.getAttribute("aria-invalid")) erro(email, "");
+    });
     email.addEventListener("blur", function () {
       var v = email.value.trim().toLowerCase();
       var dom = v.split("@")[1];

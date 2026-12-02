@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fontes/cormorant-garamond-latin-600-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fontes/jost-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="img/hero-880.webp" imagesrcset="img/hero-480.webp 480w, img/hero-880.webp 880w" imagesizes="(max-width: 860px) 100vw, 460px" fetchpriority="high">
-  <link rel="stylesheet" href="curso.css?v=4">
+  <link rel="stylesheet" href="curso.css?v=5">
   <script>document.documentElement.classList.add("js");</script>
   <script src="medicao.js?v=4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
@@ -353,17 +353,17 @@
         <p class="modal__sub">Deixe seus dados e continue a conversa com a equipe no WhatsApp. Turma de 09/01/2027.</p>
         <div class="campo">
           <label for="f-nome">Nome completo</label>
-          <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
+          <input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Ex.: Maria Souza" enterkeyhint="next" required aria-describedby="f-nome-erro">
           <p class="campo__erro" id="f-nome-erro" hidden></p>
         </div>
         <div class="campo">
           <label for="f-whats">WhatsApp com DDD</label>
-          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(94) 99999-9999" required aria-describedby="f-whats-erro">
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(94) 99999-9999" enterkeyhint="next" required aria-describedby="f-whats-erro">
           <p class="campo__erro" id="f-whats-erro" hidden></p>
         </div>
         <div class="campo">
           <label for="f-email">E-mail</label>
-          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="f-email-erro">
+          <input id="f-email" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" placeholder="seunome@email.com" enterkeyhint="send" required aria-describedby="f-email-erro">
           <p class="campo__erro" id="f-email-erro" hidden></p>
         </div>
         <div class="isca" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
@@ -384,6 +384,6 @@
     </div>
   </dialog>
 
-  <script src="curso.js?v=4" defer></script>
+  <script src="curso.js?v=5" defer></script>
 </body>
 </html>
