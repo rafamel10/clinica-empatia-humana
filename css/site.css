@@ -1448,3 +1448,31 @@ body.menu-aberto .menu__atalhos a { color: var(--grafite-2); font-weight: 600; t
 @media (min-width: 64em) { .local-v2 { grid-template-columns: 1.35fr 1fr; gap: 3.5rem; } }
 .canal .botao { padding: .4rem .9rem .4rem 1.1rem; font-size: .72rem; letter-spacing: .08em; white-space: nowrap; }
 .canal .botao .botao__seta { display: none; }
+
+/* Pop-up de saída (quiz): bottom sheet no celular, janela no computador */
+.saida { width: 100%; max-width: 100%; margin: auto 0 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--branco); color: var(--texto); box-shadow: 0 -20px 60px rgba(58, 51, 54, .35); overflow: visible; }
+.saida::backdrop { background: rgba(58, 51, 54, .55); }
+.saida__caixa { position: relative; display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: start; padding: 1.5rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom)); }
+.saida__foto { aspect-ratio: 4 / 5; border-radius: 999px 999px 16px 16px; overflow: hidden; background: var(--rosa-claro); }
+.saida__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.saida__texto .rotulo { margin-bottom: .3rem; }
+.saida__titulo { padding-right: 2.5rem; font-family: var(--serif); font-size: clamp(1.5rem, 1.3rem + 1vw, 2.1rem); font-weight: 500; line-height: 1.08; color: var(--grafite-2); }
+.saida__titulo em { color: var(--rosa-texto); }
+.saida__sub { margin-top: .45rem; font-size: .98rem; color: var(--grafite); }
+.saida .botao { margin-top: 1rem; min-height: 3.1rem; }
+.saida__fechar { top: .6rem; right: .6rem; }
+.saida__nao { display: block; width: 100%; margin-top: .4rem; min-height: 2.75rem; border: 0; background: none; cursor: pointer; font: inherit; font-size: .92rem; color: var(--texto-2); text-decoration: underline; text-underline-offset: .3em; }
+.saida .botao { grid-column: auto; }
+@media (max-width: 29.99em) { .saida__texto { grid-column: 1 / -1; } .saida__caixa { grid-template-columns: 4.5rem 1fr; } .saida__foto { grid-row: 1; } .saida__texto { grid-row: 1; grid-column: 2; } }
+@media (min-width: 48em) {
+  .saida { width: min(46rem, calc(100% - 2rem)); margin: auto; border-radius: 28px; box-shadow: 0 30px 80px rgba(58, 51, 54, .45); overflow: hidden; }
+  .saida__caixa { grid-template-columns: 15rem 1fr; gap: 0; padding: 0; align-items: stretch; }
+  .saida__foto { aspect-ratio: auto; border-radius: 0; }
+  .saida__texto { padding: 2.25rem 2rem 1.75rem; align-self: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .saida[open] { animation: saida-entra .32s var(--curva-saida); }
+  .saida[open]::backdrop { animation: saida-fundo .32s ease-out; }
+}
+@keyframes saida-entra { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes saida-fundo { from { opacity: 0; } to { opacity: 1; } }

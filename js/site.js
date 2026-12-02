@@ -604,6 +604,7 @@
           if (h) h.focus({ preventScroll: true });
           topo();
           sinal("quiz_resultado");
+          try { localStorage.setItem("eh_quiz_feito", "1"); } catch (err) {}
         }, 180);
         return;
       }
@@ -615,6 +616,58 @@
         form.hidden = false; mostra(0); topo();
       }
     });
+  })();
+
+  /* Pop-up de saída: convite para o quiz.
+     Computador: mouse saindo pelo topo da janela. Celular: subida rápida depois de rolar bastante.
+     Só depois de alguns segundos, no máximo 1 vez a cada 7 dias, e nunca para quem já fez o quiz ou já deixou o contato.
+     Para testar: ?teste-saida no endereço. */
+  (function () {
+    var dlg = d.getElementById("saida");
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    var teste = /[?&]teste-saida/.test(location.search);
+    var CHAVE = "eh_saida", SETE_DIAS = 7 * 864e5;
+    var ultima = 0;
+    try { ultima = +(localStorage.getItem(CHAVE) || 0); } catch (e) {}
+    if (!teste) {
+      if (Date.now() - ultima < SETE_DIAS) return;
+      if (lerJ(localStorage, "eh_contato")) return;
+      try { if (localStorage.getItem("eh_quiz_feito")) return; } catch (e) {}
+    }
+    var celular = w.matchMedia && w.matchMedia("(hover: none), (pointer: coarse)").matches;
+    var MINIMO = teste ? 1500 : (celular ? 15000 : 8000), inicio = Date.now(), mostrado = false;
+    var pode = function () {
+      return !mostrado && Date.now() - inicio >= MINIMO && !d.body.classList.contains("menu-aberto") &&
+        !d.body.classList.contains("modal-aberto") && !d.body.classList.contains("cookies-abertos") && !(modal && modal.open);
+    };
+    var mostra = function (gatilho) {
+      if (!pode()) return;
+      mostrado = true;
+      if (!teste) { try { localStorage.setItem(CHAVE, String(Date.now())); } catch (e) {} }
+      dlg.showModal();
+      d.body.classList.add("modal-aberto");
+      sinal("saida_exibida", { gatilho: gatilho });
+    };
+    var fecha = function () { if (dlg.open) dlg.close(); };
+    dlg.addEventListener("close", function () { d.body.classList.remove("modal-aberto"); });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || (e.target.closest && e.target.closest("[data-saida-fechar]"))) { sinal("saida_fechada"); fecha(); }
+      if (e.target.closest && e.target.closest("[data-saida-ir]")) sinal("saida_clique");
+    });
+    if (!celular) {
+      d.addEventListener("mouseout", function (e) {
+        if (!e.relatedTarget && e.clientY <= 0) mostra("mouse");
+      });
+    } else {
+      var maxY = 0, ultY = w.scrollY, ultT = Date.now();
+      w.addEventListener("scroll", function () {
+        var y = w.scrollY, agora = Date.now(), dt = agora - ultT || 1, subida = (ultY - y) / dt;
+        if (y > maxY) maxY = y;
+        if (maxY > w.innerHeight * 1.5 && subida > 1.2 && y < maxY - w.innerHeight * 0.6) mostra("rolagem");
+        ultY = y; ultT = agora;
+      }, { passive: true });
+    }
+    if (teste) setTimeout(function () { mostra("teste"); }, MINIMO + 50);
   })();
 
   /* Revelar ao rolar: só o que está abaixo da primeira tela; sem JS ou com "reduzir movimento", nada some */

@@ -26,7 +26,7 @@ S = dados.SITE
 DRA = dados.DRA
 BASE = S["base"]
 URL = S["url"].rstrip("/")
-VERSAO = "15"  # aumente a cada publicação que mudar CSS ou JS
+VERSAO = "16"  # aumente a cada publicação que mudar CSS ou JS
 HOJE = S["data_atualizacao"]
 TRAT = {t["slug"]: t for t in dados.TRATAMENTOS}
 SEM_CUSTO = bool(getattr(dados, "AVALIACAO_SEM_CUSTO", False))
@@ -651,11 +651,29 @@ def janela_contato():
 </dialog>""".format(base=BASE, form=form)
 
 
+def popup_saida():
+    """Pop-up de saída com o convite para o quiz. O site.js decide quando abrir (intenção de saída, 1 vez a cada 7 dias)."""
+    return """<dialog class="saida" id="saida" aria-labelledby="saida-titulo">
+  <div class="saida__caixa">
+    <button class="modal__fechar saida__fechar" type="button" data-saida-fechar aria-label="Fechar">&times;</button>
+    <figure class="saida__foto"><img src="{img}" width="540" height="810" alt="" loading="lazy" decoding="async"></figure>
+    <div class="saida__texto">
+      <p class="rotulo">Antes de ir</p>
+      <p class="saida__titulo" id="saida-titulo">Descubra o tratamento <em>ideal para você</em></p>
+      <p class="saida__sub">4 perguntas, 1 minuto e o resultado na hora, com preço inicial.</p>
+      <a class="botao botao--escuro botao--cheio" href="{quiz}" data-saida-ir data-origem="popup_saida"><span>Fazer o teste agora</span><span class="botao__seta" aria-hidden="true">{seta}</span></a>
+      <button type="button" class="saida__nao" data-saida-fechar>Agora não</button>
+    </div>
+  </div>
+</dialog>
+""".format(img=link("assets/img/ensaio/dra-close-540.webp"), quiz=link(QUIZ_CAMINHO), seta=icone("seta-diag", "icone icone--seta"))
+
+
 def modal_e_barra(interesse="", data_pagina=""):
     B = H2["barra"]
     rot = B["loja"] if data_pagina == "loja" else B["contato"] if data_pagina == "contato" else B["padrao"]
     msg = LOJA.get("whatsapp_msg") if data_pagina == "loja" and LOJA.get("whatsapp_msg") else mensagem_whats(interesse)
-    return janela_contato() + "\n" + """<div class="barra-fixa" data-barra-fixa>
+    return janela_contato() + "\n" + (popup_saida() if data_pagina not in ("quiz", "presente") else "") + """<div class="barra-fixa" data-barra-fixa>
   <a class="botao botao--escuro botao--cheio" href="{href}" data-agendar data-origem="barra_fixa" target="_blank" rel="noopener">{svg}<span>{rot}</span></a>
 </div>
 <script src="{base}js/site.js?v={v}" defer></script>""".format(base=BASE, v=VERSAO, svg=SVG_WHATS, rot=esc(rot), href=esc(link_agendar(msg)))
