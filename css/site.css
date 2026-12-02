@@ -1437,8 +1437,8 @@ body.menu-aberto .menu__atalhos a { color: var(--grafite-2); font-weight: 600; t
 @media (min-width: 48em) { .quiz__resultado { grid-template-columns: 1fr; } }
 /* Fachada inteira (foto do perfil da clínica no Google): enquadramento que preserva o letreiro */
 .local-v2__foto img { object-position: 35% 50%; }
-.cabeca-pagina__foto img[src*="fachada"] { object-position: 40% 40%; }
-@media (min-width: 64em) { .cabeca-pagina__foto:has(img[src*="fachada"]) { aspect-ratio: 4 / 3; } }
+.cabeca-pagina__foto img[src*="fachada-inteira"] { object-position: 40% 40%; }
+@media (min-width: 64em) { .cabeca-pagina__foto:has(img[src*="fachada-inteira"]) { aspect-ratio: 4 / 3; } }
 @media (min-width: 48em) {
   .local-v2__duo { grid-template-columns: 4fr 3fr; }
   .local-v2__foto { aspect-ratio: 4 / 3; }

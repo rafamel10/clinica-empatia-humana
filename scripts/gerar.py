@@ -26,7 +26,7 @@ S = dados.SITE
 DRA = dados.DRA
 BASE = S["base"]
 URL = S["url"].rstrip("/")
-VERSAO = "14"  # aumente a cada publicação que mudar CSS ou JS
+VERSAO = "15"  # aumente a cada publicação que mudar CSS ou JS
 HOJE = S["data_atualizacao"]
 TRAT = {t["slug"]: t for t in dados.TRATAMENTOS}
 SEM_CUSTO = bool(getattr(dados, "AVALIACAO_SEM_CUSTO", False))
@@ -266,7 +266,7 @@ SVG_GOOGLE = '<svg class="icone-google" viewBox="0 0 24 24" aria-hidden="true" f
 FOTOS = {  # reserva, caso scripts/medidas.json não exista
     "adelaine-vertical": (900, 1333), "adelaine-vertical-540": (540, 800), "adelaine-retrato": (900, 900), "adelaine-avatar": (160, 160),
     "adelaine-consultorio": (337, 385), "avaliacao-pernas": (512, 380), "clinica-emblema": (512, 285),
-    "recepcao": (660, 780), "fachada": (1200, 900), "fachada-640": (640, 480), "simbolo-rosa": (320, 304), "simbolo-branco": (320, 304),
+    "recepcao": (660, 780), "fachada-inteira": (1200, 900), "fachada-inteira-640": (640, 480), "simbolo-rosa": (320, 304), "simbolo-branco": (320, 304),
     "logotipo-rosa": (720, 146), "logotipo-branco": (946, 192), "logo-rosa": (640, 401), "logo-branca": (640, 401),
     # fotos do ensaio de fev/2026 (Drive "Adelaine - ensaio"), geradas fora do imagens.py
     "dra-adelaine-avaliacao-gratuita": (800, 1200),
@@ -319,7 +319,7 @@ def schema_clinica():
         "description": "Clínica de estética integrativa e ozonioterapia em Canaã dos Carajás (PA), com biomédica: emagrecimento e medidas, pele e rejuvenescimento, pernas e circulação e saúde integrativa.",
         "url": absoluto(),
         "logo": absoluto("assets/img/logo-empatia-humana.png"),
-        "image": [absoluto("assets/img/fachada.jpg"), absoluto("assets/img/recepcao.jpg"), absoluto("assets/img/adelaine-retrato.jpg")],
+        "image": [absoluto("assets/img/fachada-inteira.jpg"), absoluto("assets/img/recepcao.jpg"), absoluto("assets/img/adelaine-retrato.jpg")],
         "telephone": "+55 94 99118-2268",
         "priceRange": "$$",
         "address": {"@type": "PostalAddress", "streetAddress": S["endereco"], "addressLocality": S["cidade"], "addressRegion": S["uf"], "addressCountry": "BR"},
@@ -1081,7 +1081,7 @@ def faixa_final_v2(origem="final_home", F=None, msg=None):
                      b=botao_agendar(F["cta"], origem, msg or H2["hero"]["whatsapp_msg"]), wa=S["whatsapp"], tel=S["telefone"])
 
 
-def local_v2(foto_nome="fachada", foto_alt="Fachada da Clínica Empatia Humana, no Centro de Canaã dos Carajás"):
+def local_v2(foto_nome="fachada-inteira", foto_alt="Fachada da Clínica Empatia Humana, no Centro de Canaã dos Carajás"):
     L = H2["local"]
     return """<section class="secao secao--branca" id="onde" aria-labelledby="onde-titulo">
   <div class="largura local-v2">
@@ -1796,7 +1796,7 @@ def pagina_contato():
                                 "Chame no WhatsApp e garanta seu horário. A avaliação é gratuita e a mensagem já vai pronta.",
                                 '<div class="hero__acoes">%s</div><p class="cabeca-pagina__linha"><a href="tel:+%s">%s</a> · segunda a sábado, 8h às 20h</p>' % (
                                     botao_agendar("Chamar no WhatsApp", "contato_topo", C["whatsapp_msg"]), S["whatsapp"], S["telefone"]),
-                                foto("fachada", "Fachada da Clínica Empatia Humana, no Centro de Canaã dos Carajás", lazy=False, prioridade=True), "", arco=False),
+                                foto("fachada-inteira", "Fachada da Clínica Empatia Humana, no Centro de Canaã dos Carajás", lazy=False, prioridade=True), "", arco=False),
            canais=canais, local=local_v2("recepcao", "Recepção da Clínica Empatia Humana"), faixa=faixa_final_v2("faixa_contato"), r_t=esc(R["titulo"]), r_x=esc(R["texto"]), parau=link("pacientes-de-parauapebas/"),
            si=SVG_INSTA, sf=SVG_FACE, insta=S["instagram_clinica"], insta_d=S["instagram_dra"], face=S["facebook"],
            duvidas=secao_duvidas(faq, "Dúvidas sobre <em>o atendimento</em>", ident="faq", abrir_primeira=False))
@@ -1879,7 +1879,7 @@ def pagina_parauapebas():
                                 '<div class="hero__acoes">%s</div>' % botao(CTA, "parauapebas_topo", inter)),
            end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"], horarios=horarios_dl(),
            maps_botao=botao("Abrir no Google Maps", "", href=S["maps"], abrir=False, externo=True),
-           foto=foto("fachada", "Fachada da Clínica Empatia Humana em Canaã dos Carajás"), embed=esc(S["maps_embed"]), trats=trats, ht=HORARIO_TXT,
+           foto=foto("fachada-inteira", "Fachada da Clínica Empatia Humana em Canaã dos Carajás"), embed=esc(S["maps_embed"]), trats=trats, ht=HORARIO_TXT,
            notas=bloco_notas("avaliacoes-parauapebas", 'Quem já veio <em>conta</em>', 6),
            duvidas=secao_duvidas(faq, 'Dúvidas de quem vem de <em>Parauapebas</em>', interesse=inter),
            faixa=cta_faixa("Vem de Parauapebas?", "Avise no WhatsApp: a equipe organiza sua agenda para aproveitar a viagem.", inter, "faixa_parauapebas"))

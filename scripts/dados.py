@@ -525,7 +525,7 @@ CREDENCIAIS = [
 # Fotos do espaço: (arquivo, descrição, legenda)
 ESPACO = [
     ("recepcao", "Recepção da Clínica Empatia Humana, com prateleiras de produtos e sofá", "Recepção", ""),
-    ("fachada", "Fachada da clínica com o letreiro Empatia Humana", "Nossa fachada", "larga"),
+    ("fachada-inteira", "Fachada da clínica com o letreiro Empatia Humana", "Nossa fachada", "larga"),
     ("adelaine-consultorio", "Dra. Adelaine Montel de jaleco branco no consultório", "No consultório", ""),
 ]
 
