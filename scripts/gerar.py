@@ -1121,7 +1121,6 @@ def pagina_quiz():
         sv = SERV[r["principal"]]
         tambem = "".join('<li><a href="%s">%s</a></li>' % (link("tratamentos/%s/" % s), esc(SERV[s]["nome"])) for s in r["tambem"] if s in SERV)
         resultados += """<article class="quiz__resultado" data-resultado="{c}" data-nome="{n}" hidden>
-  <figure class="quiz__resultado-foto">{foto}</figure>
   <div>
     <p class="rotulo">Seu resultado</p>
     <h2 class="quiz__resultado-titulo" tabindex="-1">{n}</h2>
@@ -1133,7 +1132,7 @@ def pagina_quiz():
     <ul class="quiz__tambem">{tb}</ul>
     <button type="button" class="quiz__voltar" data-quiz-refazer>Refazer o teste</button>
   </div>
-</article>""".format(c=chave, n=esc(r["nome"]), foto=foto(r["foto"], "Dra. Adelaine Montel"), pq=esc(r["porque"]), dur=esc(duracao_curta(sv)),
+</article>""".format(c=chave, n=esc(r["nome"]), pq=esc(r["porque"]), dur=esc(duracao_curta(sv)),
                      pr=esc(preco_txt(sv)), btn=botao_agendar("Quero minha avaliação gratuita", "quiz_" + chave, "Olá! Fiz o teste no site e o resultado foi %s. Quero agendar minha avaliação gratuita." % r["nome"]),
                      h=link("tratamentos/%s/" % sv["slug"]), tb=tambem)
     corpo = """
