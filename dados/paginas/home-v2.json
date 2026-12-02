@@ -29,32 +29,32 @@
         "titulo": "Redução de medidas",
         "texto": "Livre-se da gordura localizada e do inchaço, sem cortes.",
         "link": "Quero reduzir medidas",
-        "foto": "ensaio/dra-corpo-inteiro-540",
-        "alt": "Dra. Adelaine Montel em pé, de braços cruzados, na clínica"
+        "foto": "capas/medidas-540",
+        "alt": "Mãos fazendo massagem corporal nas costas"
       },
       {
         "frente": "pernas-e-circulacao",
         "titulo": "Vasinhos (PEIM)",
         "texto": "Volte a usar short e saia com confiança.",
         "link": "Quero tratar meus vasinhos",
-        "foto": "dra-adelaine-vasinhos-peim",
-        "alt": "Dra. Adelaine Montel no atendimento de vasinhos"
+        "foto": "capas/vasinhos-540",
+        "alt": "Pernas de uma mulher à beira da piscina, com um chapéu de palha"
       },
       {
         "frente": "pele-e-rejuvenescimento",
         "titulo": "Pele e rejuvenescimento",
         "texto": "Mais viço, menos cravos e manchas mais suaves.",
         "link": "Quero cuidar da minha pele",
-        "foto": "blog/limpeza-de-pele-de-quanto-em-quanto-tempo-640",
-        "alt": "Rosto com espuma de limpeza durante uma limpeza de pele"
+        "foto": "capas/pele-540",
+        "alt": "Massagem facial em uma cliente deitada no spa"
       },
       {
         "frente": "saude-integrativa",
         "titulo": "Dor e saúde integrativa",
         "texto": "Combate à dor crônica e mais disposição, com ozonioterapia.",
         "link": "Quero aliviar minha dor",
-        "foto": "dra-adelaine-ozonioterapia",
-        "alt": "Dra. Adelaine Montel no atendimento de ozonioterapia"
+        "foto": "capas/integrativa-540",
+        "alt": "Mulher relaxando de olhos fechados em uma maca"
       }
     ],
     "link_todos": "Ver todos os procedimentos"
