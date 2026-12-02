@@ -26,7 +26,7 @@ S = dados.SITE
 DRA = dados.DRA
 BASE = S["base"]
 URL = S["url"].rstrip("/")
-VERSAO = "12"  # aumente a cada publicação que mudar CSS ou JS
+VERSAO = "13"  # aumente a cada publicação que mudar CSS ou JS
 HOJE = S["data_atualizacao"]
 TRAT = {t["slug"]: t for t in dados.TRATAMENTOS}
 SEM_CUSTO = bool(getattr(dados, "AVALIACAO_SEM_CUSTO", False))
@@ -68,6 +68,7 @@ PROG = PAGS["programas-spa-cursos"]["programas"]
 SPA = PAGS["programas-spa-cursos"]["spa"]
 EQUIPE = PAGS["equipe-contato"]["equipe"]
 HOME = PAGS["home"]
+H2 = PAGS["home-v2"]
 GUIA = PAGS["guia"]
 GUIA_CAMINHO = "guia-cuidados-pos-procedimento/"
 LOJA = PAGS["loja"]
@@ -471,23 +472,36 @@ def marca_dagua(classe=""):
 
 
 def faixa_campanha():
-    fc = CONFIG.get("faixa_campanha") or {}
-    if not fc.get("ativa"):
+    """A faixa fixa do topo saiu no redesenho (dez/2026): a campanha virou card na home e em Procedimentos."""
+    return ""
+
+
+def campanha_ativa():
+    import datetime
+    c = H2.get("campanha") or {}
+    return bool(c.get("ativa")) and datetime.date.today().isoformat() <= c.get("fim", "9999-12-31")
+
+
+def card_campanha(tag="li"):
+    if not campanha_ativa():
         return ""
-    return '<a class="faixa-campanha" href="%s" data-origem="faixa_campanha"><strong>%s</strong><span>%s</span>%s</a>' % (
-        link(fc["link"]), esc(fc["texto"]), esc(fc["chamada"]), icone("seta", "icone"))
+    c = H2["campanha"]
+    return """<{tag} class="campanha-v2">
+  <span class="etq etq--campanha">{e}</span>
+  <p class="campanha-v2__titulo">{t}</p>
+  <p>{x}</p>
+  <a class="link-acao" href="{l}">{lt}</a>
+</{tag}>""".format(tag=tag, e=esc(c["etiqueta"]), t=esc(c["titulo"]), x=esc(c["texto"]), l=link(c["link"]), lt=esc(c["link_texto"]))
 
 
 def cabecalho(atual=""):
-    itens_trat = "".join('<li><a href="%s">%s %s</a></li>' % (link(f["slug"] + "/"), icone(ICONE_FRENTE.get(f["slug"], "folha"), "icone icone--menu"), esc(f["nome"])) for f in FRENTES)
-    itens_trat += '<li><a href="%s">%s Todos os tratamentos</a></li>' % (link("tratamentos/"), icone("seta", "icone icone--menu"))
+    itens_trat = "".join('<li><a href="%s">%s</a></li>' % (link(f["slug"] + "/"), esc(f["nome"])) for f in FRENTES)
 
-    def ativo(nome):
-        return ' aria-current="page"' if atual == nome else ""
+    def ativo(*nomes):
+        return ' aria-current="page"' if atual in nomes else ""
 
     lw, lh = medida("nome-branco")
     return """<a class="pular" href="#conteudo">Pular para o conteúdo</a>
-{faixa}
 <header class="topo">
   <div class="topo__barra">
     <a class="marca" href="{home}" aria-label="Empatia Humana, página inicial">
@@ -497,24 +511,20 @@ def cabecalho(atual=""):
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Menu principal">
       <ul class="menu__lista">
-        <li class="menu__grupo">
-          <a href="{trats}"{a_t}>Tratamentos</a>
-          <ul class="menu__sub">{itens}</ul>
-        </li>
-        <li><a href="{prog}"{a_p}>Programas</a></li>
-        <li><a href="{spa}"{a_s}>Spa</a></li>
-        <li><a href="{equipe}"{a_e}>Equipe</a></li>
-        <li><a href="{loja}"{a_l}>Loja</a></li>
+        <li><a href="{clin}"{a_c}>A clínica</a></li>
+        <li class="menu__grupo"><a href="{trats}"{a_t}>Procedimentos</a><ul class="menu__sub">{itens}</ul></li>
+        <li><a href="{loja}"{a_l}>Produtos</a></li>
         <li><a href="{blog}"{a_b}>Blog</a></li>
-        <li><a href="{contato}"{a_c}>Contato</a></li>
+        <li><a href="{contato}"{a_k}>Contato</a></li>
       </ul>
       {cta}
+      <p class="menu__info">{end} · {hor}</p>
     </nav>
   </div>
-</header>""".format(faixa=faixa_campanha(), home=link(), base=BASE, lw=lw, lh=lh, trats=link("tratamentos/"), prog=link("programas-e-desafios/"), spa=link("spa/"),
-                    equipe=link("equipe/"), loja=link("loja/"), contato=link("contato/"), itens=itens_trat, blog=link("blog/"), a_b=ativo("blog"),
-                    a_t=ativo("tratamentos"), a_p=ativo("programas"), a_s=ativo("spa"), a_e=ativo("equipe"), a_l=ativo("loja"), a_c=ativo("contato"),
-                    cta=botao("Agendar avaliação", "menu", classe="botao--escuro menu__cta"))
+</header>""".format(home=link(), base=BASE, lw=lw, lh=lh, clin=link("a-clinica/"), trats=link("tratamentos/"), loja=link("loja/"), blog=link("blog/"), contato=link("contato/"),
+                    itens=itens_trat, a_c=ativo("clinica", "equipe", "sobre", "depoimentos"), a_t=ativo("tratamentos", "programas", "spa"), a_l=ativo("loja"),
+                    a_b=ativo("blog"), a_k=ativo("contato"), end=esc(S["endereco"].split(",")[0] + ", " + S["endereco"].split(",")[1].strip()), hor="seg. a sáb., 8h às 20h",
+                    cta=botao_agendar("Falar com a equipe", "menu", dados.HERO["whatsapp_msg"], "botao--escuro menu__cta"))
 
 
 def formulario(prefixo, interesse="", titulo="Valores e horários pelo WhatsApp", texto="", texto_botao=CTA, origem="pagina", titulo_tag="h2"):
@@ -548,62 +558,48 @@ def formulario(prefixo, interesse="", titulo="Valores e horários pelo WhatsApp"
 
 
 def rodape():
-    trats = "".join('<li><a href="%s">%s</a></li>' % (link(f["slug"] + "/"), esc(f["nome"])) for f in FRENTES)
-    trats += "".join('<li><a href="%s">%s</a></li>' % (link(c), n) for c, n in (("programas-e-desafios/", "Programas e desafios"), ("spa/", "Spa e vale-presente"), ("loja/", "Loja e home care"), ("tratamentos/", "Todos os tratamentos")))
-    horas = "".join("<li><span>%s</span> %s</li>" % (esc(a), esc(b)) for a, b in S["horarios"])
-    lw, lh = medida("logotipo-branco")
-    return """<footer class="rodape">
-  {dagua}
+    lw, lh = medida("nome-branco")
+    return """<footer class="rodape rodape--v2">
   <div class="largura">
-    <div class="rodape__topo">
+    <div class="rodape__grade">
+      <div class="rodape__marca">
+        <p class="rodape__logo"><img src="{base}assets/img/simbolo-branco.webp" width="46" height="44" alt=""><img src="{base}assets/img/nome-branco.webp" width="{lw}" height="{lh}" alt="Empatia Humana"></p>
+        <p class="rodape__lema">{lema}</p>
+      </div>
       <div>
-        <p class="rodape__titulo">Endereço</p>
+        <p class="rodape__titulo">Onde estamos</p>
         <address>{end}<br>{bairro}, {cidade} ({uf})</address>
-        <p><a href="{maps}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
-        <p class="rodape__titulo rodape__titulo--espaco">Horários</p>
-        <ul class="rodape__horas">{horas}</ul>
-      </div>
-      <div>
-        <p class="rodape__titulo">Tratamentos</p>
-        <ul class="rodape__links">{trats}</ul>
-      </div>
-      <div>
-        <p class="rodape__titulo">A clínica</p>
-        <ul class="rodape__links">
-          <li><a href="{clinica}">Sobre a Empatia Humana</a></li>
-          <li><a href="{equipe}">Equipe</a></li>
-          <li><a href="{sobre}">Dra. Adelaine Montel</a></li>
-          <li><a href="{deps}">Depoimentos</a></li>
-          <li><a href="{blog}">Blog</a></li>
-          <li><a href="{cursos}">Cursos para profissionais</a></li>
-          <li><a href="{parau}">Pacientes de Parauapebas</a></li>
-          <li><a href="{contato}">Contato</a></li>
-        </ul>
+        <p><a href="{maps}" target="_blank" rel="noopener">Como chegar</a></p>
+        <p class="rodape__horas">Seg. a sáb., 8h às 20h · domingo fechado</p>
       </div>
       <div>
         <p class="rodape__titulo">Fale com a clínica</p>
         <ul class="redes">
-          <li><a class="rede" href="#agendar" data-abrir-form data-origem="rodape">{sw}<span>{tel}</span></a></li>
+          <li><a class="rede" href="{wa_link}" data-agendar data-origem="rodape" target="_blank" rel="noopener">{sw}<span>{tel}</span></a></li>
           <li><a class="rede" href="{insta}" target="_blank" rel="noopener">{si}<span>@clinicaempatiahumana</span></a></li>
           <li><a class="rede" href="{insta_d}" target="_blank" rel="noopener">{si}<span>@biomedicaadelaine</span></a></li>
-          <li><a class="rede" href="{face}" target="_blank" rel="noopener">{sf}<span>Facebook</span></a></li>
         </ul>
-        <p class="rodape__cta">{cta}</p>
       </div>
+      <nav aria-label="Rodapé">
+        <p class="rodape__titulo">Navegue</p>
+        <ul class="rodape__links">
+          <li><a href="{clinica}">A clínica</a></li><li><a href="{trats}">Procedimentos</a></li><li><a href="{loja}">Produtos</a></li>
+          <li><a href="{blog}">Blog</a></li><li><a href="{contato}">Contato</a></li><li><a href="{deps}">Depoimentos</a></li>
+          <li><a href="{cursos}">Cursos</a></li><li><a href="{guia}">Guia gratuito</a></li><li><a href="{parau}">Pacientes de Parauapebas</a></li>
+        </ul>
+      </nav>
     </div>
-    <img class="rodape__marca" src="{base}assets/img/logotipo-branco.webp" width="{lw}" height="{lh}" alt="Empatia Humana, conceito em estética integrativa" loading="lazy" decoding="async">
-    <p class="rodape__lema">{lema}</p>
     <div class="rodape__legal">
-      <p><strong>{dra}</strong>, biomédica esteta e ozonioterapeuta, inscrição nº 1437 no CRBM 4ª Região. Responsável técnica.</p>
-      <p>{razao}, CNPJ {cnpj}. Os resultados variam de pessoa para pessoa e as informações deste site não substituem uma avaliação profissional.</p>
-      <p><a href="{priv}">Política de privacidade</a> · <a href="#" data-cookies-abrir>Preferências de cookies</a></p>
+      <p><strong>{dra}</strong>, biomédica esteta e ozonioterapeuta, CRBM 4ª Região nº 1437, responsável técnica.</p>
+      <p>{razao} · CNPJ {cnpj}. Os resultados variam de pessoa para pessoa.</p>
+      <p><a href="{priv}">Privacidade</a> · <a href="#" data-cookies-abrir>Preferências de cookies</a></p>
     </div>
   </div>
-</footer>""".format(dagua=marca_dagua("marca-dagua--rodape"), lema=esc(dados.SLOGAN), base=BASE, lw=lw, lh=lh, end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"],
-                    maps=esc(S["maps"]), horas=horas, trats=trats, equipe=link("equipe/"), clinica=link("a-clinica/"), sobre=link("dra-adelaine-montel/"), deps=link("depoimentos/"),
-                    blog=link("blog/"), cursos=link("cursos/"), parau=link("pacientes-de-parauapebas/"), contato=link("contato/"),
-                    sw=SVG_WHATS, tel=S["telefone"], insta=S["instagram_clinica"], insta_d=S["instagram_dra"], face=S["facebook"], si=SVG_INSTA, sf=SVG_FACE,
-                    cta=botao(CTA, "rodape_botao", classe="botao--rosa"), dra=DRA["nome_completo"], razao=S["razao"], cnpj=S["cnpj"], priv=link("politica-de-privacidade.html"))
+</footer>""".format(base=BASE, lw=lw, lh=lh, lema=esc(dados.SLOGAN), end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"], maps=esc(S["maps"]),
+                    wa_link=esc(link_agendar(dados.HERO["whatsapp_msg"])), sw=SVG_WHATS, tel=S["telefone"], insta=S["instagram_clinica"], insta_d=S["instagram_dra"], si=SVG_INSTA,
+                    clinica=link("a-clinica/"), trats=link("tratamentos/"), loja=link("loja/"), blog=link("blog/"), contato=link("contato/"), deps=link("depoimentos/"),
+                    cursos=link("cursos/"), guia=link(GUIA_CAMINHO), parau=link("pacientes-de-parauapebas/"),
+                    dra=DRA["nome_completo"], razao=S["razao"], cnpj=S["cnpj"], priv=link("politica-de-privacidade.html"))
 
 
 def mensagem_whats(interesse=""):
@@ -626,11 +622,14 @@ def janela_contato():
 </dialog>""".format(base=BASE, form=form)
 
 
-def modal_e_barra(interesse=""):
-    return janela_contato() + "\n" + """<div class="barra-fixa barra-fixa--visivel" data-barra-fixa>
-  <a class="botao botao--escuro botao--cheio" href="{href}" data-agendar data-origem="barra_fixa" target="_blank" rel="noopener">{svg}<span>Agendar pelo WhatsApp</span></a>
+def modal_e_barra(interesse="", data_pagina=""):
+    B = H2["barra"]
+    rot = B["loja"] if data_pagina == "loja" else B["contato"] if data_pagina == "contato" else B["padrao"]
+    msg = LOJA.get("whatsapp_msg") if data_pagina == "loja" and LOJA.get("whatsapp_msg") else mensagem_whats(interesse)
+    return janela_contato() + "\n" + """<div class="barra-fixa" data-barra-fixa>
+  <a class="botao botao--escuro botao--cheio" href="{href}" data-agendar data-origem="barra_fixa" target="_blank" rel="noopener">{svg}<span>{rot}</span></a>
 </div>
-<script src="{base}js/site.js?v={v}" defer></script>""".format(base=BASE, v=VERSAO, svg=SVG_WHATS, href=esc(link_agendar(mensagem_whats(interesse))))
+<script src="{base}js/site.js?v={v}" defer></script>""".format(base=BASE, v=VERSAO, svg=SVG_WHATS, rot=esc(rot), href=esc(link_agendar(msg)))
 
 
 def links_diretos(html, interesse=""):
@@ -645,7 +644,7 @@ def links_diretos(html, interesse=""):
 
 def pagina(head_html, corpo, atual="", interesse="", data_pagina="", data_trat=""):
     return links_diretos(("%s\n<body data-pagina=\"%s\" data-tratamento=\"%s\">\n%s\n<main id=\"conteudo\">\n%s\n</main>\n%s\n%s\n</body>\n</html>\n" % (
-        head_html, data_pagina, data_trat, cabecalho(atual), corpo, rodape(), modal_e_barra(interesse))).replace(link("tratamentos/saude-intestinal/"), link("tratamentos/disbiose-zero/")), interesse)
+        head_html, data_pagina, data_trat, cabecalho(atual), corpo, rodape(), modal_e_barra(interesse, data_pagina))).replace(link("tratamentos/saude-intestinal/"), link("tratamentos/disbiose-zero/")), interesse)
 
 
 def migalhas_html(itens):
@@ -656,6 +655,22 @@ def migalhas_html(itens):
         else:
             partes.append('<li><a href="%s">%s</a></li>' % (link(caminho), esc(nome)))
     return '<nav class="migalhas" aria-label="Você está em"><ol>%s</ol></nav>' % "".join(partes)
+
+
+def cabeca_foto(migalhas, rot, h1, texto, extra, foto_html, legenda="", arco=True):
+    return """<section class="cabeca-pagina cabeca-pagina--foto" data-hero>
+  <div class="largura cabeca-pagina__grade">
+    <div>
+      {mig}
+      {rot}
+      <h1>{h1}</h1>
+      <p class="cabeca-pagina__texto">{texto}</p>
+      {extra}
+    </div>
+    <figure class="cabeca-pagina__foto{arco}">{foto}{leg}</figure>
+  </div>
+</section>""".format(mig=migalhas_html(migalhas), rot=rotulo(rot) if rot else "", h1=h1, texto=texto, extra=extra, foto=foto_html,
+                     arco=" cabeca-pagina__foto--arco" if arco else "", leg=('<figcaption>%s</figcaption>' % esc(legenda)) if legenda else "")
 
 
 def cabeca_pagina(migalhas, rot, h1, texto, extra=""):
@@ -970,162 +985,210 @@ def bloco_final(origem="final"):
                  wa=S["whatsapp"], tel=S["telefone"], embed=esc(S["maps_embed"]), end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"], horas=horas, maps=esc(S["maps"]))
 
 
+def foto_srcset(nome_pequeno, nome_grande, alt, sizes, prioridade=False, classe=""):
+    w, h = medida(nome_grande)
+    wp, _ = medida(nome_pequeno)
+    return '<img src="%s" srcset="%s %dw, %s %dw" sizes="%s" width="%d" height="%d" alt="%s"%s%s>' % (
+        link("assets/img/%s.webp" % nome_grande), link("assets/img/%s.webp" % nome_pequeno), wp, link("assets/img/%s.webp" % nome_grande), w, sizes, w, h, esc(alt),
+        (' class="%s"' % classe) if classe else "", ' fetchpriority="high" decoding="async"' if prioridade else ' loading="lazy" decoding="async"')
+
+
+def cards_objetivo_v2(tag="h3"):
+    O = H2["objetivos"]
+    return '<ul class="obj-v2">%s</ul>' % "".join("""<li><a class="obj-v2__card" href="{h}">
+  <span class="obj-v2__foto">{img}</span>
+  <span class="obj-v2__corpo"><{tag} class="obj-v2__titulo">{t}</{tag}><span class="obj-v2__texto">{x}</span><span class="obj-v2__link">{l} {seta}</span></span>
+</a></li>""".format(h=link(c["frente"] + "/"), img=foto(c["foto"], c["alt"]), tag=tag, t=esc(c["titulo"]), x=esc(c["texto"]), l=esc(c["link"]),
+                     seta=icone("seta", "icone")) for c in O["cards"])
+
+
+def card_trat_v2(c, tag="h3"):
+    sv = SERV[c["slug"]]
+    if c.get("preco"):
+        preco = c["preco"]
+    else:
+        vs = sv["investimento"].get("variacoes") or []
+        mins = sorted({int(m) for x in vs for m in re.findall(r"(\d+)\s*min", x.get("duracao", ""))})
+        dur = ("%d min" % mins[0]) if len(mins) == 1 else ("%d a %d min" % (mins[0], mins[-1])) if mins else duracao_curta(sv)
+        pt = preco_txt(sv)
+        preco = "%s · %s" % (dur, pt[:1].lower() + pt[1:])
+        if c["slug"] == "vasinhos-e-varizes" and vs:
+            preco = "%s · %s a sessão" % (vs[0].get("duracao", ""), vs[0].get("preco", ""))
+    etq = c.get("etiqueta", "")
+    classe_etq = "etq--destaque" if etq == "Mais procurado" else "etq--atributo"
+    return """<li class="trat-v2">
+  {etq}
+  <p class="trat-v2__frente">{pai}</p>
+  <{tag} class="trat-v2__nome"><a href="{h}">{n}</a></{tag}>
+  <p class="trat-v2__beneficio">{b}</p>
+  <p class="trat-v2__indicado"><strong>Indicado para:</strong> {i}</p>
+  {urg}
+  <p class="trat-v2__preco">{p}</p>
+  {btn}
+  <a class="link-acao trat-v2__mais" href="{h}">Ver como funciona</a>
+</li>""".format(etq=('<span class="etq %s">%s</span>' % (classe_etq, esc(etq))) if etq else "", pai=esc(PAI.get(sv["frente"], ("", ""))[0]), tag=tag,
+                h=link("tratamentos/%s/" % c["slug"]), n=esc(c["nome"]), b=esc(c["beneficio"]), i=esc(c["indicado"]),
+                urg=('<p class="trat-v2__urgencia">%s</p>' % esc(c["urgencia"])) if c.get("urgencia") else "", p=esc(preco),
+                btn=botao_agendar(c["botao"], "card_" + c["slug"], c["whatsapp_msg"], "botao--contorno botao--cheio"))
+
+
+def passos_v2(passos):
+    return '<ol class="passos-v2">%s</ol>' % "".join(
+        '<li><span class="passos-v2__n" aria-hidden="true">%02d</span><h3>%s</h3><p>%s</p></li>' % (k + 1, esc(p["titulo"]), esc(p["texto"])) for k, p in enumerate(passos))
+
+
+def faixa_final_v2(origem="final_home", F=None):
+    F = F or H2["final"]
+    return """<section class="faixa-cta faixa-v2" id="agendar" aria-labelledby="final-titulo">
+  {dagua}
+  <div class="largura faixa-cta__grade">
+    <div>
+      <p class="rotulo">{rot}</p>
+      <h2 class="faixa-cta__titulo" id="final-titulo">{t}</h2>
+      <p class="faixa-cta__texto">{x}</p>
+    </div>
+    <div class="faixa-v2__acao">
+      {b}
+      <p class="final__tel">Prefere ligar? <a href="tel:+{wa}">{tel}</a></p>
+    </div>
+  </div>
+</section>""".format(dagua=marca_dagua("marca-dagua--faixa"), rot=esc(F["rotulo"]), t=F["titulo"], x=esc(F["texto"]),
+                     b=botao_agendar(F["cta"], origem, H2["hero"]["whatsapp_msg"]), wa=S["whatsapp"], tel=S["telefone"])
+
+
+def local_v2(foto_nome="fachada", foto_alt="Fachada da Clínica Empatia Humana, no Centro de Canaã dos Carajás"):
+    L = H2["local"]
+    return """<section class="secao secao--branca" id="onde" aria-labelledby="onde-titulo">
+  <div class="largura local-v2">
+    <div class="local-v2__mapa" data-mapa="{embed}">
+      {img}
+      <button class="botao botao--contorno local-v2__ver" type="button" data-ver-mapa><span>Ver no mapa</span></button>
+    </div>
+    <div class="local-v2__texto">
+      <h2 id="onde-titulo">{t}</h2>
+      <address>{end}<br>{bairro}, {cidade} ({uf})</address>
+      {horas}
+      <p class="local-v2__nota">{nota}</p>
+      <p><a class="link-acao" href="{maps}" target="_blank" rel="noopener">Como chegar</a></p>
+    </div>
+  </div>
+</section>""".format(embed=esc(S["maps_embed"]), img=foto(foto_nome, foto_alt), t=L["titulo"],
+                     end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"], horas=horarios_dl(), nota=esc(L["nota"]), maps=esc(S["maps"]))
+
+
 def pagina_home():
-    posts = "".join(card_post(p) for p in POSTS[:3])
-    H = dados.HERO
-    prova_itens = [x for x in H["microprova"] if SEM_CUSTO or "gratuita" not in x.lower()]
-    microprova = '<ul class="microprova">%s</ul>' % "".join("<li>%s<span>%s</span></li>" % (icone("check"), esc(x)) for x in prova_itens)
-    nota = '<p class="hero__nota">%s</p>' % esc(H["nota"]) if SEM_CUSTO else ""
-    O, CC, EQ, PR, PG, LJ = HOME["objetivos"], HOME["carros_chefe"], HOME["equipe"], HOME["prova"], HOME["programas"], HOME["loja"]
-    faq = faq_home()
+    H, O, M, C, D, PR, B = H2["hero"], H2["objetivos"], H2["mais_procurados"], H2["comecar"], H2["dra"], H2["prova"], H2["blog"]
+    faq = [(x["p"], x["r"]) for x in H2["faq"]]
+    h1 = esc(H["titulo"]).replace(esc(H["destaque"]), "<em>%s</em>" % esc(H["destaque"]), 1)
+    microprova = '<ul class="microprova">%s</ul>' % "".join("<li>%s<span>%s</span></li>" % (icone("check"), esc(x)) for x in H["microprova"])
+    cards = "".join(card_trat_v2(c) for c in M["cards"]) + card_campanha()
+    posts = "".join(card_post(p) for p in POSTS[:2])
+    consulta = C["consulta"]
 
     corpo = """
-<section class="hero hero--home" aria-labelledby="hero-titulo">
+<section class="hero hero--v2" data-hero aria-labelledby="hero-titulo">
   <div class="largura hero__grade">
     <div class="hero__texto">
-      {rot_hero}
+      {rot}
       <h1 id="hero-titulo">{h1}</h1>
       <p class="hero__sub">{sub}</p>
-      <div class="hero__acoes">
-        {cta_hero}
-        {cta2_hero}
-      </div>
+      <p class="hero__dra-linha"><img src="{base}assets/img/adelaine-avatar.webp" width="48" height="48" alt=""><span><strong>Dra. Adelaine Montel</strong>Biomédica esteta · CRBM 4ª Região nº 1437</span></p>
+      <div class="hero__acoes">{cta}</div>
+      <p class="hero__prova"><a href="#depoimentos"><span class="estrelas" aria-hidden="true">★★★★★</span> {prova}</a></p>
       {microprova}
-      {nota}
-      {prova}
+      <a class="link-acao hero__link2" href="#tratamentos">{link2}</a>
     </div>
-    <div class="hero__visual">
-      <div class="hero__arco">{foto_hero}</div>
-      <p class="etiqueta etiqueta--a">Avaliação individual</p>
-      <p class="etiqueta etiqueta--b">Biomédica · CRBM 1437</p>
-      <p class="etiqueta etiqueta--c">Centro · Canaã dos Carajás</p>
-      <div class="selo-giratorio" aria-hidden="true">
-        <svg viewBox="0 0 200 200" focusable="false"><defs><path id="selo-circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#selo-circ" textLength="496" lengthAdjust="spacing">TRATANDO DE DENTRO PARA FORA ✦ EMPATIA HUMANA ✦</textPath></text></svg>
-        <img src="{base}assets/img/simbolo-rosa.webp" width="76" height="72" alt="">
-      </div>
-    </div>
+    <figure class="hero__visual">
+      <div class="hero__arco">{foto}</div>
+      <figcaption>{legenda}</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="secao secao--creme" id="tratamentos" aria-labelledby="trat-titulo">
+<section class="secao secao--branca" id="tratamentos" aria-labelledby="obj-titulo">
   <div class="largura">
-    <div class="cabeca cabeca--dupla">
-      <div>{rot_trat}<h2 id="trat-titulo">O que você quer <em>cuidar</em>?</h2></div>
-      <p>{o_sub}</p>
-    </div>
-    {bento}
-    <h3 class="subtitulo-secao">{cc_t}</h3>
-    <p class="texto-intro">{cc_sub}</p>
-    {outros}
-    <p class="centro"><a class="link-acao" href="{todos}">Ver todos os tratamentos</a></p>
+    <div class="cabeca"><h2 id="obj-titulo">{o_t}</h2><p>{o_sub}</p></div>
+    {objetivos}
+    <p class="centro"><a class="link-acao" href="{todos}">{o_todos}</a></p>
   </div>
 </section>
 
-{consulta}
-
-<section class="secao secao--creme" id="dra-adelaine" aria-labelledby="dra-titulo">
+<section class="secao secao--creme" id="mais-procurados" aria-labelledby="mp-titulo">
   <div class="largura">
-    <div class="cuida">
-      <figure class="cuida__foto">{foto_dra}</figure>
-      <div class="cuida__texto">
-        {rot_dra}
-        <h2 id="dra-titulo">{eq_t}</h2>
-        <p>{eq_x}</p>
-        <blockquote class="citacao"><p>{frase}</p></blockquote>
-        <a class="link-acao" href="{equipe}">{eq_l}</a>
-      </div>
-    </div>
-    {credenciais}
+    <div class="cabeca"><h2 id="mp-titulo">{m_t}</h2><p>{m_sub}</p></div>
+    <ul class="trat-v2-grade">{cards}</ul>
   </div>
 </section>
 
-<section class="secao secao--branca" id="depoimentos" aria-labelledby="dep-titulo">
+<section class="secao secao--rosa-claro" id="como-comeca" aria-labelledby="comecar-titulo">
   <div class="largura">
-    {notas}
-    <p class="nota-pequena centro">{pr_x}</p>
-    {relatos}
-    <p class="centro">{cta_dep}</p>
+    <div class="cabeca"><h2 id="comecar-titulo">{c_t}</h2></div>
+    {passos}
+    <div class="consulta-v2">
+      <div><p class="consulta-v2__titulo">{k_t}</p><p>{k_x}</p></div>
+      <p class="consulta-v2__preco">{k_p}</p>
+      <a class="link-acao" href="{k_l}">{k_lt}</a>
+    </div>
+    <div class="centro so-desktop-bloco">{c_cta}</div>
   </div>
 </section>
 
-<section class="secao secao--branca" aria-labelledby="jornada-titulo">
+<section class="secao secao--branca" id="dra-adelaine" aria-labelledby="dra-titulo">
+  <div class="largura dra-v2">
+    <figure class="dra-v2__foto">{d_foto}</figure>
+    <div class="dra-v2__texto">
+      <p class="rotulo">{d_rot}</p>
+      <h2 id="dra-titulo">{d_t}</h2>
+      <p class="dra-v2__nome">{d_n}<span>{d_c}</span></p>
+      {d_topicos}
+      <a class="link-acao" href="{d_l}">{d_lt}</a>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--creme" id="depoimentos" aria-labelledby="dep-titulo">
   <div class="largura">
-    {jornada}
+    <div class="prova-v2__cabeca">
+      <p class="prova-v2__nota" aria-label="Nota {nota} de 5 no Google">{nota}</p>
+      <div><p class="estrelas" aria-hidden="true">★★★★★</p><p class="prova-v2__legenda">Nota no Google</p></div>
+    </div>
+    <div class="cabeca"><h2 id="dep-titulo">{p_t}</h2><p>{p_sub}</p></div>
+    <ul class="avaliacoes dep-v2">{deps}</ul>
+    <p class="centro"><a class="link-acao" href="{p_l}">{p_lt}</a></p>
   </div>
 </section>
 
-<section class="secao secao--creme" aria-label="Programas e loja">
-  <div class="largura duas-colunas">
-    <div class="cartao-info">
-      {rot_pg}
-      <h2>{pg_t}</h2>
-      <p>{pg_x}</p>
-      <a class="link-acao" href="{pg_l}">{pg_lt}</a>
-    </div>
-    <div class="cartao-info">
-      {rot_lj}
-      <h2>{lj_t}</h2>
-      <p>{lj_x}</p>
-      <a class="link-acao" href="{lj_l}">{lj_lt}</a>
-    </div>
-  </div>
-</section>
-
-{guia}
-
-<section class="secao secao--branca espaco" aria-labelledby="espaco-titulo">
-  <div class="largura">
-    {espaco}
-    <div class="cabeca cabeca--dupla cabeca--baixo">
-      <h2 id="espaco-titulo">Um espaço pensado para você se sentir <em>acolhida</em></h2>
-      <div>
-        <p>A clínica fica no Centro de Canaã dos Carajás. Recepção aconchegante e atendimento com horário marcado, do jeito que as pacientes contam nas avaliações.</p>
-        <a class="link-acao" href="{clinica}">Conhecer a clínica</a>
-      </div>
-    </div>
-  </div>
-</section>
+{local}
 
 {duvidas}
-
-<section class="secao secao--rosa-claro" aria-labelledby="final-titulo">
-  <div class="largura">
-    {final}
-  </div>
-</section>
 
 <section class="secao secao--branca" aria-labelledby="blog-titulo">
   <div class="largura">
     <div class="cabeca cabeca--dupla">
-      <div>{rot_blog}<h2 id="blog-titulo">Para entender antes de <em>decidir</em></h2></div>
-      <div><p>Explicações claras sobre os tratamentos, escritas para quem pesquisa antes de marcar.</p><a class="link-acao" href="{blog}">Ver todos os posts</a></div>
+      <h2 id="blog-titulo">{b_t}</h2>
+      <a class="link-acao" href="{blog}">{b_lt}</a>
     </div>
-    <ul class="cards-post">{posts}</ul>
+    <ul class="cards-post cards-post--dois">{posts}</ul>
   </div>
 </section>
+
+{final}
 """.format(
-        base=BASE,
-        rot_hero=rotulo('<span class="so-desktop">Clínica de estética integrativa · Canaã dos Carajás</span><span class="so-celular">Estética integrativa em Canaã</span>'),
-        h1=H["headline"], sub=esc(H["sub"]), nota=nota, microprova=microprova, cta_hero=botao_agendar(H["cta"], "hero", H["whatsapp_msg"]), cta2_hero=botao(H["cta2"], "", classe="botao--contorno", href="#tratamentos", abrir=False), prova=prova_google(href="#depoimentos"),
-        foto_hero=foto("adelaine-vertical", "Dra. Adelaine Montel, biomédica esteta, sorrindo na Clínica Empatia Humana", lazy=False, prioridade=True),
-        rot_trat=rotulo("Tratamentos"), o_sub=esc(O["sub"]), bento=cards_frentes(), cc_t=esc(CC["titulo"]), cc_sub=esc(CC["sub"]), outros=lista_servicos(CC["servicos"]), todos=link("tratamentos/"),
-        consulta=bloco_consulta(),
-        foto_dra=foto("adelaine-retrato", "Retrato da Dra. Adelaine Montel"), rot_dra=rotulo("Equipe"),
-        eq_t=esc(EQ["titulo"]), eq_x=esc(EQ["texto"]), frase=esc(DRA["frase"]), equipe=link(EQ["link"].strip("/") + "/"), eq_l=esc(EQ["link_texto"]), credenciais=credenciais_html(),
-        notas=bloco_notas("avaliacoes-home", 'O que as pacientes <em>contam</em>', primeiro=["Aurora F.", "Marcos Z.", "Juliane A.", "Fernandes S."]).replace("<h2>", '<h2 id="dep-titulo">', 1),
-        pr_x=esc(PR["texto"]), relatos=bloco_relatos(dados.WHATSAPP[:2]), cta_dep=botao(CTA, "depoimentos"),
-        jornada=jornada(dados.PASSOS, 'Do primeiro contato ao <em>seu plano</em>', "Um caminho simples, sem pressão para fechar nada no primeiro dia. Se o tratamento não for para você, a biomédica diz.", botao(CTA, "jornada", classe="botao--rosa")).replace("<h2>", '<h2 id="jornada-titulo">', 1),
-        rot_pg=rotulo("Programas"), pg_t=esc(PG["titulo"]), pg_x=esc(PG["texto"]), pg_l=link(PG["link"].strip("/") + "/"), pg_lt=esc(PG["link_texto"]),
-        rot_lj=rotulo("Loja"), lj_t=esc(LJ["titulo"]), lj_x=esc(LJ["texto"]), lj_l=link(LJ["link"].strip("/") + "/"), lj_lt=esc(LJ["link_texto"]),
-        guia=bloco_guia("guia-home", "guia_home"),
-        espaco=espaco_fotos(), clinica=link("a-clinica/"),
-        duvidas=secao_duvidas(faq, 'Perguntas que <em>sempre aparecem</em>').replace("de Parauapebas, Curionópolis", 'de <a href="%s">Parauapebas</a>, Curionópolis' % link("pacientes-de-parauapebas/"), 1),
-        final=bloco_final("final_home"),
-        rot_blog=rotulo("Blog"), blog=link("blog/"), posts=posts,
+        base=BASE, rot=rotulo(esc(H["rotulo"])), h1=h1, sub=esc(H["sub"]), cta=botao_agendar(H["cta"], "hero", H["whatsapp_msg"]), prova=esc(H["prova_linha"]),
+        microprova=microprova, link2=esc(H["link2"]), legenda=esc(H["legenda_foto"]),
+        foto=foto_srcset("adelaine-vertical-540", "adelaine-vertical", "Dra. Adelaine Montel, biomédica esteta, sorrindo na Clínica Empatia Humana", "(min-width: 64em) 440px, 78vw", prioridade=True),
+        o_t=O["titulo"], o_sub=esc(O["sub"]), objetivos=cards_objetivo_v2(), todos=link("tratamentos/"), o_todos=esc(O["link_todos"]),
+        m_t=M["titulo"], m_sub=esc(M["sub"]), cards=cards,
+        c_t=C["titulo"], passos=passos_v2(C["passos"]), k_t=esc(consulta["titulo"]), k_x=esc(consulta["texto"]), k_p=esc(consulta["preco"]), k_l=link(consulta["link"]), k_lt=esc(consulta["link_texto"]),
+        c_cta=botao_agendar(C["cta"], "home_comecar", H["whatsapp_msg"]),
+        d_foto=foto(D["foto"], D["alt"]), d_rot=esc(D["rotulo"]), d_t=D["titulo"], d_n=esc(D["nome"]), d_c=esc(D["cargo"]), d_topicos=lista_check(D["topicos"]), d_l=link(D["link"]), d_lt=esc(D["link_texto"]),
+        nota=S["nota_google"], p_t=PR["titulo"], p_sub=esc(PR["sub"]), deps=lista_avaliacoes(3, primeiro=PR["destaque"]), p_l=link(PR["link"]), p_lt=esc(PR["link_texto"]),
+        local=local_v2(), duvidas=secao_duvidas(faq, 'Antes de dar o <em>primeiro passo</em>', abrir_primeira=False),
+        b_t=B["titulo"], blog=link("blog/"), b_lt=esc(B["link_texto"]), posts=posts, final=faixa_final_v2(),
     )
     grafo = [schema_clinica(), schema_pessoa(), schema_site(), schema_faq(faq),
              schema_pagina("", "Clínica de estética integrativa em Canaã dos Carajás")]
-    h = head(HOME["seo"]["title"], HOME["seo"]["description"], "", grafo)
+    h = head(H2["seo"]["title"], H2["seo"]["description"], "", grafo)
     return pagina(h, corpo, data_pagina="inicio")
 
 
@@ -1321,7 +1384,7 @@ def pagina_tratamentos():
     grafo = [schema_pagina(caminho, "Tratamentos da Clínica Empatia Humana", "CollectionPage", {
         "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absoluto("tratamentos/%s/" % t["slug"]), "name": t["nome"]} for i, t in enumerate(dados.TRATAMENTOS)]}}),
         schema_clinica(), schema_site(), schema_migalhas([("Início", ""), ("Tratamentos", caminho)])]
-    h = head("Tratamentos estéticos em Canaã dos Carajás | Empatia Humana",
+    h = head("Procedimentos estéticos em Canaã dos Carajás | Empatia Humana",
              "Ozonioterapia, PEIM para vasinhos, lipo ozonizada, saúde intestinal, limpeza de pele e soroterapia em Canaã dos Carajás (PA). Veja como é cada tratamento.",
              caminho, grafo)
     return pagina(h, corpo, atual="tratamentos", data_pagina="tratamentos")
@@ -1409,16 +1472,16 @@ def pagina_clinica():
       <h2 id="conceito-titulo">Tratar de <em>dentro para fora</em></h2>
       {conceito}
     </div>
-    <figure class="ident__foto ident__foto--logo"><img src="{base}assets/img/logo-rosa.webp" width="{lw}" height="{lh}" alt="Logo da Empatia Humana: árvore formada por dois rostos, conceito em estética integrativa" loading="lazy" decoding="async"></figure>
+    <figure class="ident__foto ident__foto--v2">{foto_recepcao}</figure>
   </div>
 </section>
 
 <section class="secao secao--creme" aria-labelledby="valores-titulo">
   <div class="largura">
-    <div class="cabeca"><h2 id="valores-titulo">O que você encontra <em>aqui</em></h2></div>
+    <div class="cabeca"><h2 id="valores-titulo">O que não pode faltar <em>no seu cuidado</em></h2></div>
+    {principios}
+    <div class="cabeca cabeca--espaco"><h3>O que você encontra <em>aqui</em></h3></div>
     <ul class="valores">{valores}</ul>
-    <h3 class="outros__titulo">Tratamentos da clínica</h3>
-    <ul class="outros">{trats}</ul>
   </div>
 </section>
 
@@ -1458,14 +1521,21 @@ def pagina_clinica():
 
 {duvidas}
 {faixa}
-""".format(cabeca=cabeca_pagina([("Início", ""), ("A clínica", caminho)], "A clínica", 'Empatia Humana: estética integrativa em <em>Canaã dos Carajás</em>',
-                                "Uma clínica que cuida da aparência olhando para o corpo inteiro, no Centro da cidade.", '<div class="hero__acoes">%s</div>%s' % (botao(CTA, "clinica_topo"), prova_google())),
+""".format(cabeca=cabeca_foto([("Início", ""), ("A clínica", caminho)], "A clínica", 'Aqui você é ouvida antes de <em>qualquer agulha</em>.',
+                                "+400 pacientes atendidas no Centro de Canaã pela Dra. Adelaine Montel, biomédica com mais de 18 anos de formada. Nota 5,0 no Google.",
+                                '<div class="hero__acoes">%s</div>%s' % (botao_agendar("Quero minha avaliação gratuita", "clinica_topo", dados.HERO["whatsapp_msg"]), prova_google()),
+                                foto_srcset("adelaine-vertical-540", "adelaine-vertical", "Dra. Adelaine Montel na Clínica Empatia Humana", "(min-width: 64em) 400px, 72vw", prioridade=True),
+                                "Dra. Adelaine Montel · CRBM 4ª Região nº 1437"),
+           foto_recepcao=foto("recepcao", "Recepção da Clínica Empatia Humana"),
+           principios=passos_v2([{"titulo": "Ouvir antes de indicar", "texto": "Toda paciente passa por avaliação. Se não for para você, a gente diz."},
+                                 {"titulo": "Explicar com clareza", "texto": "Você sabe o que será feito, quantas sessões e quanto custa antes de começar."},
+                                 {"titulo": "Acompanhar de perto", "texto": "A evolução é revista a cada sessão, e a reavaliação é gratuita."}]),
            base=BASE, lw=medida("logo-rosa")[0], lh=medida("logo-rosa")[1], rot_conceito=rotulo("Nosso conceito"), conceito=conceito, valores=valores, trats=trats,
            espaco=espaco_fotos(), end=esc(S["endereco"]), bairro=S["bairro"], contato=link("contato/"),
            foto_dra=foto("adelaine-retrato", "Retrato da Dra. Adelaine Montel"), rot_dra=rotulo("Quem cuida de você"), cursos=link("cursos/"), sobre=link("dra-adelaine-montel/"),
            credenciais=credenciais_html(), notas=bloco_notas("avaliacoes-clinica", 'O que dizem da <em>clínica</em>', 9, primeiro=["Gisele R.", "Mayra L.", "Daiane S."]),
            duvidas=secao_duvidas(c["faq"], 'Sobre a <em>Empatia Humana</em>', classe="secao--creme"),
-           faixa=cta_faixa("Venha conhecer a clínica", "Deixe seu contato e marque sua avaliação pelo WhatsApp.", "", "faixa_clinica"))
+           faixa=faixa_final_v2("faixa_clinica"))
     grafo = [schema_pagina(caminho, "A Clínica Empatia Humana", "AboutPage"), schema_clinica(), schema_pessoa(), schema_site(), schema_faq(c["faq"]),
              schema_migalhas([("Início", ""), ("A clínica", caminho)])]
     h = head("Clínica Empatia Humana em Canaã dos Carajás: quem somos",
@@ -1537,11 +1607,7 @@ def pagina_contato():
     <ul class="canais-grade">{canais}</ul>
   </div>
 </section>
-<section class="secao secao--rosa-claro" aria-label="Mapa e redes">
-  <div class="largura">
-    {final}
-  </div>
-</section>
+{local}
 <section class="secao secao--branca" aria-labelledby="regiao-titulo">
   <div class="largura duas-colunas">
     <div>
@@ -1560,15 +1626,15 @@ def pagina_contato():
   </div>
 </section>
 {duvidas}
-<section class="secao secao--creme espaco">
-  <div class="largura">
-    {espaco}
-  </div>
-</section>
-""".format(cabeca=cabeca_pagina([("Início", ""), ("Contato", caminho)], "Contato", esc(C["h1"]), esc(C["sub"])),
-           canais=canais, final=bloco_final("contato_final"), r_t=esc(R["titulo"]), r_x=esc(R["texto"]), parau=link("pacientes-de-parauapebas/"),
+{faixa}
+""".format(cabeca=cabeca_foto([("Início", ""), ("Contato", caminho)], "Contato", 'Seu cuidado começa com <em>um oi</em>.',
+                                "Chame no WhatsApp e garanta seu horário. A avaliação é gratuita e a mensagem já vai pronta.",
+                                '<div class="hero__acoes">%s</div><p class="cabeca-pagina__linha"><a href="tel:+%s">%s</a> · segunda a sábado, 8h às 20h</p>' % (
+                                    botao_agendar("Chamar no WhatsApp", "contato_topo", C["whatsapp_msg"]), S["whatsapp"], S["telefone"]),
+                                foto("fachada", "Fachada da Clínica Empatia Humana, no Centro de Canaã dos Carajás", lazy=False, prioridade=True), "", arco=False),
+           canais=canais, local=local_v2("recepcao", "Recepção da Clínica Empatia Humana"), faixa=faixa_final_v2("faixa_contato"), r_t=esc(R["titulo"]), r_x=esc(R["texto"]), parau=link("pacientes-de-parauapebas/"),
            si=SVG_INSTA, sf=SVG_FACE, insta=S["instagram_clinica"], insta_d=S["instagram_dra"], face=S["facebook"],
-           duvidas=secao_duvidas(faq, "Dúvidas sobre <em>o atendimento</em>", ident="faq"), espaco=espaco_fotos())
+           duvidas=secao_duvidas(faq, "Dúvidas sobre <em>o atendimento</em>", ident="faq", abrir_primeira=False))
     grafo = [schema_pagina(caminho, "Contato da Clínica Empatia Humana", "ContactPage"), schema_clinica(), schema_site(), schema_faq(faq), schema_migalhas([("Início", ""), ("Contato", caminho)])]
     h = head(C["seo"]["title"], C["seo"]["description"], caminho, grafo)
     return pagina(h, corpo, atual="contato", data_pagina="contato")
@@ -2119,28 +2185,37 @@ def pagina_tratamentos():
         link("programas-e-desafios/"), icone("seta-diag", "icone icone--seta"), lista_servicos(PROG["programas"] + ["desinflamando-para-o-natal"])))
     grupos.append('<section class="grupo-trat" aria-labelledby="g-spa"><div class="grupo-trat__cabeca"><h2 id="g-spa">Spa e bem-estar</h2><a class="link-acao" href="%s">Ver a página %s</a></div>%s</section>' % (
         link("spa/"), icone("seta-diag", "icone icone--seta"), lista_servicos(SPA.get("paginas", ["toque-de-spa", "massagens"]))))
+    chips = '<li><a class="chip" href="#procedimentos" data-chip="" aria-pressed="true">Todos</a></li>' + "".join(
+        '<li><a class="chip" href="#g-%s" data-chip="%s" aria-pressed="false">%s</a></li>' % (s, s, esc(n)) for s, n in
+        [(f["slug"], f["nome"]) for f in FRENTES] + [("prog", "Programas"), ("spa", "Spa")])
     corpo = """
 {cabeca}
-<section class="secao secao--creme">
+<section class="secao secao--branca" id="procedimentos">
   <div class="largura">
-    {objetivos}
-  </div>
-</section>
-<section class="secao secao--branca">
-  <div class="largura">
+    <nav class="filtro-chips" aria-label="Filtrar por objetivo"><ul>{chips}</ul></nav>
+    <p class="chips__contagem" aria-live="polite"></p>
+    {campanha}
     {grupos}
     {pagamento}
   </div>
 </section>
+<section class="secao secao--rosa-claro" aria-labelledby="passo-titulo">
+  <div class="largura">
+    <div class="cabeca"><h2 id="passo-titulo">Um passo <em>de cada vez</em></h2></div>
+    {passos}
+  </div>
+</section>
 {faixa}
-""".format(cabeca=cabeca_pagina([("Início", ""), ("Tratamentos", caminho)], "Tratamentos", 'Tratamentos de estética integrativa em <em>Canaã dos Carajás</em>',
-                                "Organizados pelo que você quer cuidar: emagrecimento e medidas, pele e rejuvenescimento, pernas e circulação e saúde integrativa. Todos começam pela avaliação gratuita."),
-           objetivos=cards_frentes("h2"), grupos="".join(grupos), pagamento=pagamento_html(),
-           faixa=cta_faixa("Não sabe por onde começar?", "Conte o que você sente. A biomédica indica o caminho na avaliação gratuita.", "", "faixa_hub"))
+""".format(cabeca=cabeca_pagina([("Início", ""), ("Procedimentos", caminho)], "Procedimentos", 'Escolha o que você quer <em>mudar</em>.',
+                                "Vasinhos, gordura localizada, manchas, dor: veja como funciona, quanto tempo leva e quanto custa. A avaliação é gratuita.",
+                                '<p><a class="link-acao" href="%s" data-agendar data-origem="trat_topo" target="_blank" rel="noopener">Não sabe por onde começar? Fale com a equipe</a></p>' % esc(link_agendar(dados.HERO["whatsapp_msg"]))),
+           chips=chips, campanha=card_campanha("div"), grupos="".join(grupos), pagamento=pagamento_html(),
+           passos=passos_v2(H2["comecar"]["passos"]),
+           faixa=faixa_final_v2("faixa_hub"))
     grafo = [schema_pagina(caminho, "Tratamentos da Clínica Empatia Humana", "CollectionPage", {
         "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": absoluto("tratamentos/%s/" % sl), "name": sv["nome"]} for i, (sl, sv) in enumerate(SERV.items())]}}),
         schema_clinica(), schema_site(), schema_migalhas([("Início", ""), ("Tratamentos", caminho)])]
-    h = head("Tratamentos estéticos em Canaã dos Carajás | Empatia Humana",
+    h = head("Procedimentos estéticos em Canaã dos Carajás | Empatia Humana",
              "Emagrecimento e medidas, pele, vasinhos e saúde integrativa com ozonioterapia em Canaã dos Carajás (PA). Veja cada tratamento, a duração e o investimento.",
              caminho, grafo)
     return pagina(h, corpo, atual="tratamentos", data_pagina="tratamentos")

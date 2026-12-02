@@ -412,4 +412,112 @@
       });
     });
   }
+
+  /* Barra fixa do WhatsApp: aparece depois do hero e some na faixa final, no rodapé e com menu/janela abertos */
+  var barra = d.querySelector("[data-barra-fixa]");
+  if (barra && "IntersectionObserver" in w) {
+    var hero = d.querySelector("[data-hero], .hero, .cabeca-pagina, .post__cabeca");
+    var passouHero = !hero, escondem = 0;
+    var atualizar = function () {
+      var mostrar = passouHero && escondem === 0 && !d.body.classList.contains("menu-aberto") && !d.body.classList.contains("modal-aberto");
+      barra.classList.toggle("barra-fixa--visivel", mostrar);
+      if (mostrar) barra.removeAttribute("inert"); else barra.setAttribute("inert", "");
+    };
+    if (hero) {
+      new IntersectionObserver(function (en) {
+        var e = en[0];
+        passouHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+        atualizar();
+      }).observe(hero);
+    }
+    var vistos = new Set();
+    var obsEsconde = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); });
+      escondem = vistos.size;
+      atualizar();
+    });
+    d.querySelectorAll(".faixa-cta, .rodape, [data-esconde-barra], .cta-post, .comecar").forEach(function (el) { obsEsconde.observe(el); });
+    new MutationObserver(atualizar).observe(d.body, { attributes: true, attributeFilter: ["class"] });
+    atualizar();
+  } else if (barra) {
+    barra.classList.add("barra-fixa--visivel");
+  }
+
+  /* Depoimentos recolhidos em 4 linhas, com "Ler depoimento completo" só quando o texto passa disso */
+  d.querySelectorAll(".dep-v2 .avaliacao").forEach(function (card, k) {
+    var txt = card.querySelector(".avaliacao__texto");
+    if (!txt || txt.scrollHeight <= txt.clientHeight + 2) return;
+    txt.id = txt.id || "dep-texto-" + k;
+    var b = d.createElement("button");
+    b.type = "button";
+    b.className = "ler-mais";
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", txt.id);
+    b.textContent = "Ler depoimento completo";
+    b.addEventListener("click", function () {
+      var aberto = card.classList.toggle("avaliacao--aberta");
+      b.setAttribute("aria-expanded", String(aberto));
+      b.textContent = aberto ? "Recolher" : "Ler depoimento completo";
+    });
+    card.appendChild(b);
+  });
+
+  /* Mapa só ao tocar (nenhum iframe do Google no carregamento) */
+  d.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ver-mapa]");
+    if (!b) return;
+    var caixa = b.closest("[data-mapa]");
+    if (!caixa) return;
+    var f = d.createElement("iframe");
+    f.src = caixa.getAttribute("data-mapa");
+    f.title = "Mapa com a localização da Clínica Empatia Humana em Canaã dos Carajás";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    caixa.innerHTML = "";
+    caixa.appendChild(f);
+  });
+
+  /* Chips de filtro em Procedimentos: sem JS são âncoras para os grupos */
+  var chips = d.querySelectorAll("[data-chip]");
+  if (chips.length) {
+    var contagem = d.querySelector(".chips__contagem");
+    var grupos = d.querySelectorAll(".grupo-trat");
+    var contar = function () {
+      var n = 0;
+      grupos.forEach(function (g) { if (!g.hidden) n += g.querySelectorAll(".card-serv").length; });
+      if (contagem) contagem.textContent = n + (n === 1 ? " procedimento" : " procedimentos");
+    };
+    chips.forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        e.preventDefault();
+        var alvo = c.getAttribute("data-chip");
+        chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+        grupos.forEach(function (g) { g.hidden = !!alvo && g.getAttribute("aria-labelledby") !== "g-" + alvo; });
+        contar();
+        sinal("filtro_procedimentos", { filtro: alvo || "todos" });
+      });
+    });
+    contar();
+  }
+
+  /* Revelar ao rolar: só o que está abaixo da primeira tela; sem JS ou com "reduzir movimento", nada some */
+  if ("IntersectionObserver" in w && !reduzir) {
+    var SELETOR = ".secao .cabeca, .obj-v2 > li, .trat-v2-grade > li, .passos-v2 > li, .consulta-v2, .dra-v2__foto, .dra-v2__texto, .prova-v2__cabeca, .dep-v2 > li, .local-v2__mapa, .local-v2__texto, .perguntas details, .cards-post > li, .faixa-cta__grade > div, .cards-serv > li, .objetivos > li, .passos > li, .avaliacoes--grade > li";
+    var limite = w.innerHeight * 0.9;
+    var obsRevela = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("visivel");
+        obsRevela.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    d.querySelectorAll(SELETOR).forEach(function (el) {
+      if (el.closest("[data-hero], .hero")) return;
+      if (el.getBoundingClientRect().top <= limite) return;
+      var irmaos = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--i", String(Math.min(Math.max(irmaos, 0), 3)));
+      el.classList.add("revelar");
+      obsRevela.observe(el);
+    });
+  }
 })();
