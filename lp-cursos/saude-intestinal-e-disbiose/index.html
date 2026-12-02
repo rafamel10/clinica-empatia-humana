@@ -24,8 +24,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fontes/cormorant-garamond-latin-600-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fontes/jost-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="image" href="img/hero-880.webp" imagesrcset="img/hero-480.webp 480w, img/hero-880.webp 880w" imagesizes="(max-width: 860px) 100vw, 460px" fetchpriority="high">
-  <link rel="stylesheet" href="curso.css?v=5">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="curso.css?v=7">
+  <script>document.documentElement.classList.add("js", "hero-cta-visivel");</script>
   <script src="medicao.js?v=4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
     {"@type":"Course","@id":"https://cursos.empatiahumana.com.br/saude-intestinal-e-disbiose/#curso","name":"Curso Presencial Saúde Intestinal e Disbiose","description":"Encontro presencial de 10 horas sobre saúde intestinal, microbiota, disbiose, exames laboratoriais e raciocínio clínico, com discussão de casos, para profissionais e estudantes avançados da saúde.","inLanguage":"pt-BR","educationalLevel":"Profissionais e estudantes avançados da área da saúde","provider":{"@type":"Organization","@id":"https://empatiahumana.com.br/#clinica","name":"Clínica Empatia Humana","url":"https://empatiahumana.com.br/"},"hasCourseInstance":{"@id":"https://cursos.empatiahumana.com.br/saude-intestinal-e-disbiose/#turma-2027-01-09"}},
@@ -42,10 +42,10 @@
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- 01 · Curso, aplicação clínica e WhatsApp -->
+  <!-- 01 · Curso, aplicação clínica e WhatsApp: tudo visível na primeira tela -->
   <header class="hero escuro">
     <div class="hero__brilho" aria-hidden="true"></div>
-    <div class="wrap">
+    <div class="wrap hero__wrap">
       <div class="topo">
         <a class="marca" href="https://empatiahumana.com.br/" aria-label="Clínica Empatia Humana, site principal">
           <img class="marca__simbolo" src="/assets/simbolo-branco.webp" width="320" height="304" alt="">
@@ -54,21 +54,30 @@
       </div>
 
       <div class="hero__grade" id="conteudo">
-        <div class="hero__texto pilha pilha--larga">
+        <div class="hero__texto">
           <span class="rotulo">Curso presencial · Para profissionais da saúde</span>
-          <h1>Saúde Intestinal<br><em>e Disbiose</em></h1>
+          <h1>Saúde Intestinal <em>e Disbiose</em></h1>
           <p class="hero__lead">Raciocínio clínico para investigar desequilíbrios intestinais e discutir condutas no consultório.</p>
-          <div class="hero__dados">
-            <strong>09/01/2027 · Sábado · 08h às 18h</strong>
-            <span>Canaã dos Carajás – PA · 10 horas presenciais</span>
-            <small>Com a Dra. Adelaine Montel · CRBM 1437/PA</small>
-          </div>
+          <ul class="fatos">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+              <p><strong>09/01/2027 · Sábado</strong> <span>08h às 18h</span></p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <p><strong>Canaã dos Carajás – PA</strong> <span>10 horas presenciais</span></p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.8 7.5-5.8s6.3 2 7.5 5.8"/></svg>
+              <p><strong>Dra. Adelaine Montel</strong> <span>CRBM 1437/PA</span></p>
+            </li>
+          </ul>
           <div class="acao">
             <a class="cta" href="https://wa.me/5594991182268?text=Ol%C3%A1%21%20Quero%20garantir%20minha%20vaga%20no%20curso%20presencial%20Sa%C3%BAde%20Intestinal%20e%20Disbiose%20%2809%2F01%2F2027%29." target="_blank" rel="noopener" data-inscrever data-origem="hero" data-wa="Quero garantir minha vaga no curso presencial Saúde Intestinal e Disbiose (09/01/2027) em Canaã dos Carajás. Pode me passar as orientações de inscrição?">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
-              <span>Garantir minha vaga no WhatsApp</span>
+              <span>Garantir minha vaga<span class="so-largo"> no WhatsApp</span></span>
             </a>
-            <p>Turma presencial com vagas limitadas para acompanhamento próximo. Inscrições até 02/01/2027.</p>
+            <p>Vagas limitadas para acompanhamento próximo. <br>Inscrições até <strong>02/01/2027</strong>.</p>
           </div>
         </div>
 
@@ -76,10 +85,7 @@
           <div class="foto">
             <img src="img/hero-880.webp" srcset="img/hero-480.webp 480w, img/hero-880.webp 880w" sizes="(max-width: 860px) 100vw, 460px" width="880" height="1100" alt="Dra. Adelaine Montel sorrindo no consultório da Clínica Empatia Humana" fetchpriority="high">
           </div>
-          <figcaption>
-            <strong>Dra. Adelaine Montel</strong>
-            <span>Biomédica Esteta · Ozonioterapeuta · Especialista em Nutrição Ortomolecular</span>
-          </figcaption>
+          <figcaption>Biomédica Esteta · Ozonioterapeuta</figcaption>
         </figure>
       </div>
     </div>
@@ -296,7 +302,7 @@
           <div class="acao">
             <a class="cta" href="https://wa.me/5594991182268?text=Ol%C3%A1%21%20Quero%20garantir%20minha%20vaga%20na%20turma%20de%2009%2F01%2F2027%20do%20curso%20Sa%C3%BAde%20Intestinal%20e%20Disbiose." target="_blank" rel="noopener" data-inscrever data-origem="oferta" data-wa="Quero garantir minha vaga na turma de 09/01/2027 do curso Saúde Intestinal e Disbiose. Qual condição está valendo agora?">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
-              <span>Garantir minha vaga no WhatsApp</span>
+              <span>Garantir minha vaga<span class="so-largo"> no WhatsApp</span></span>
             </a>
             <p class="suave">A equipe tira suas dúvidas e orienta a inscrição. A vaga é confirmada mediante pagamento. Vagas presenciais limitadas · Inscrições até 02/01/2027.</p>
           </div>
@@ -384,6 +390,6 @@
     </div>
   </dialog>
 
-  <script src="curso.js?v=5" defer></script>
+  <script src="curso.js?v=6" defer></script>
 </body>
 </html>

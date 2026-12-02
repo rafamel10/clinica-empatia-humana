@@ -301,6 +301,16 @@
     rotulo();
   }
 
+  /* ---------- Botão flutuante: no celular só aparece depois que o botão do topo sai da tela ---------- */
+  var ctaTopo = d.querySelector(".hero .cta");
+  if (ctaTopo && "IntersectionObserver" in w) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { d.documentElement.classList.toggle("hero-cta-visivel", e.isIntersecting); });
+    }).observe(ctaTopo);
+  } else {
+    d.documentElement.classList.remove("hero-cta-visivel");
+  }
+
   /* ---------- Rolagem de 50% ---------- */
   var marcou50 = false;
   function rolagem() {
