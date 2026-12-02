@@ -26,7 +26,7 @@ S = dados.SITE
 DRA = dados.DRA
 BASE = S["base"]
 URL = S["url"].rstrip("/")
-VERSAO = "16"  # aumente a cada publicação que mudar CSS ou JS
+VERSAO = "17"  # aumente a cada publicação que mudar CSS ou JS
 HOJE = S["data_atualizacao"]
 TRAT = {t["slug"]: t for t in dados.TRATAMENTOS}
 SEM_CUSTO = bool(getattr(dados, "AVALIACAO_SEM_CUSTO", False))
@@ -481,7 +481,7 @@ window.EMPATIA = %s;
 
 
 def prova_google(classe="", href=None):
-    return '<a class="prova %s" href="%s"><span class="estrelas" aria-hidden="true">★★★★★</span><span><strong>%s no Google</strong> · %d avaliações</span></a>' % (classe, esc(href or link("depoimentos/")), S["nota_google"], S["avaliacoes_google"])
+    return '<a class="prova %s" href="%s"><span class="estrelas" aria-hidden="true">★★★★★</span><span><strong>Nota %s no Google</strong></span></a>' % (classe, esc(href or link("depoimentos/")), S["nota_google"])
 
 
 def marca_dagua(classe=""):
@@ -578,7 +578,7 @@ def formulario(prefixo, interesse="", titulo="Valores e horários pelo WhatsApp"
   </div>
   <div class="campo-isca" aria-hidden="true"><label for="{p}-site">Não preencha</label><input id="{p}-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
   <button class="botao botao--escuro botao--cheio form-lead__enviar" type="submit">{svg}<span>{b}</span></button>
-  <p class="form-lead__prova"><span class="estrelas" aria-hidden="true">★★★★★</span> <strong>5,0 no Google</strong> · {n} avaliações</p>
+  <p class="form-lead__prova"><span class="estrelas" aria-hidden="true">★★★★★</span> <strong>Nota 5,0 no Google</strong></p>
   <p class="form-lead__nota">Leva 20 segundos e não tem compromisso. Seus dados ficam só com a clínica. <a href="{priv}">Privacidade</a>.</p>
   <div class="form-lead__ok" role="status" hidden><p class="form-lead__ok-titulo">Falta um toque: envie a mensagem que já está escrita.</p><p>Não abriu? <a href="#" data-wa-link target="_blank" rel="noopener">Abrir a conversa com a clínica</a></p></div>
 </form>""".format(p=prefixo, i=esc(interesse), o=origem, t=titulo, tt=titulo_tag, tx=texto, b=texto_botao, svg=SVG_WHATS,
@@ -751,7 +751,7 @@ def bloco_notas(ident, titulo_html, qtd=9, primeiro=None, tag="h2", mostrar_rotu
   <div class="notas__resumo">
     {rot}
     <{tag}>{titulo}</{tag}>
-    <p class="nota-grande"><span class="nota-grande__numero">{nota}</span><span class="nota-grande__lado"><span class="estrelas" aria-hidden="true">★★★★★</span><span>{n} avaliações no Google</span></span></p>
+    <p class="nota-grande"><span class="nota-grande__numero">{nota}</span><span class="nota-grande__lado"><span class="estrelas" aria-hidden="true">★★★★★</span><span>Nota máxima no Google</span></span></p>
     <div class="carrossel-botoes">
       <button type="button" data-carrossel="anterior" aria-controls="{id}" aria-label="Avaliações anteriores">{esq}</button>
       <button type="button" data-carrossel="proximo" aria-controls="{id}" aria-label="Próximas avaliações">{dir}</button>
@@ -1274,7 +1274,7 @@ def pagina_home():
       <p class="hero__sub">{sub}</p>
       <p class="hero__dra-linha"><img src="{base}assets/img/adelaine-avatar.webp" width="48" height="48" alt=""><span><strong>Dra. Adelaine Montel</strong>Biomédica esteta · CRBM 4ª Região nº 1437</span></p>
       <div class="hero__acoes">{cta}</div>
-      <p class="hero__prova"><a href="#depoimentos"><span class="estrelas" aria-hidden="true">★★★★★</span> {prova}</a></p>
+      <p class="hero__prova"><a href="#depoimentos"><span class="estrelas" aria-hidden="true">★★★★★</span> Nota 5,0 no Google</a><span class="hero__prova-extra">Leva 20 segundos, sem compromisso</span></p>
       {microprova}
       <nav class="hero__chips" aria-label="Ver por objetivo"><p>Ver por objetivo:</p><ul>{chips}</ul></nav>
     </div>
@@ -1360,7 +1360,7 @@ def pagina_home():
 
 {final}
 """.format(
-        base=BASE, rot=rotulo(esc(H["rotulo"])), h1=h1, sub=esc(H["sub"]), cta=botao_agendar(H["cta"], "hero", H["whatsapp_msg"]), prova=esc(H["prova_linha"]),
+        base=BASE, rot=rotulo('<span class="so-desktop">%s</span><span class="so-celular">Centro de Canaã dos Carajás</span>' % esc(H["rotulo"])), h1=h1, sub=esc(H["sub"]), cta=botao_agendar(H["cta"], "hero", H["whatsapp_msg"]), prova=esc(H["prova_linha"]),
         microprova=microprova, chips=chips, numeros=numeros, variantes=esc(json.dumps(H2.get("hero_campanhas", {}), ensure_ascii=False)), legenda=esc(H["legenda_foto"]),
         q_foto=foto("ensaio/dra-computador-540", "Dra. Adelaine Montel no computador, sorrindo"), q_link=link(QUIZ_CAMINHO), seta=icone("seta-diag", "icone icone--seta"),
         foto=foto_srcset("adelaine-vertical-540", "adelaine-vertical", "Dra. Adelaine Montel, biomédica esteta, sorrindo na Clínica Empatia Humana", "(min-width: 64em) 440px, 78vw", prioridade=True),
@@ -1740,7 +1740,7 @@ def pagina_depoimentos():
     <div class="destaque-video">{video}</div>
     <div class="cabeca cabeca--dupla">
       <h2 id="google-titulo">Avaliações no <em>Google</em></h2>
-      <p class="nota-grande"><span class="nota-grande__numero">{nota}</span><span class="nota-grande__lado"><span class="estrelas" aria-hidden="true">★★★★★</span><span>{n} avaliações no Google</span></span></p>
+      <p class="nota-grande"><span class="nota-grande__numero">{nota}</span><span class="nota-grande__lado"><span class="estrelas" aria-hidden="true">★★★★★</span><span>Nota máxima no Google</span></span></p>
     </div>
     <ul class="avaliacoes avaliacoes--grade">{itens}</ul>
     <p class="centro"><a class="link-acao" href="{maps}" target="_blank" rel="noopener">Ver todas as avaliações no Google</a></p>
@@ -2575,7 +2575,7 @@ def robots():
 
 def llms():
     l = ["# Clínica Empatia Humana", "",
-         "> Clínica de estética integrativa e ozonioterapia em Canaã dos Carajás (PA), Brasil. Lema: \"%s\". Responsável técnica: Dra. Adelaine Barros Montel, biomédica esteta e ozonioterapeuta, inscrição nº 1437 no CRBM 4ª Região desde 2011. Nota 5,0 no Google em %d avaliações (conferido em %s)." % (dados.SLOGAN, S["avaliacoes_google"], S["avaliacoes_conferidas_em"]), "",
+         "> Clínica de estética integrativa e ozonioterapia em Canaã dos Carajás (PA), Brasil. Lema: \"%s\". Responsável técnica: Dra. Adelaine Barros Montel, biomédica esteta e ozonioterapeuta, inscrição nº 1437 no CRBM 4ª Região desde 2011. Nota 5,0 no Google." % (dados.SLOGAN,), "",
          "Atualizado em %s." % data_br(HOJE), "",
          "## Dados da clínica",
          "- Nome: Clínica Empatia Humana (Empatia Humana - Conceito em Estética Integrativa)",
