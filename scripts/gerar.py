@@ -266,7 +266,7 @@ SVG_GOOGLE = '<svg class="icone-google" viewBox="0 0 24 24" aria-hidden="true" f
 FOTOS = {  # reserva, caso scripts/medidas.json não exista
     "adelaine-vertical": (900, 1333), "adelaine-vertical-540": (540, 800), "adelaine-retrato": (900, 900), "adelaine-avatar": (160, 160),
     "adelaine-consultorio": (337, 385), "avaliacao-pernas": (512, 380), "clinica-emblema": (512, 285),
-    "recepcao": (660, 780), "fachada": (640, 490), "simbolo-rosa": (320, 304), "simbolo-branco": (320, 304),
+    "recepcao": (660, 780), "fachada": (1200, 900), "fachada-640": (640, 480), "simbolo-rosa": (320, 304), "simbolo-branco": (320, 304),
     "logotipo-rosa": (720, 146), "logotipo-branco": (946, 192), "logo-rosa": (640, 401), "logo-branca": (640, 401),
     # fotos do ensaio de fev/2026 (Drive "Adelaine - ensaio"), geradas fora do imagens.py
     "dra-adelaine-avaliacao-gratuita": (800, 1200),

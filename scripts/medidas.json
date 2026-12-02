@@ -1,94 +1,98 @@
 {
- "adelaine-avatar": [
-  160,
-  160
- ],
- "adelaine-consultorio": [
-  337,
-  385
- ],
- "adelaine-retrato": [
-  900,
-  900
- ],
- "adelaine-vertical": [
-  900,
-  1333
- ],
- "adelaine-vertical-540": [
-  540,
-  800
- ],
- "avaliacao-pernas": [
-  512,
-  380
- ],
- "clinica-emblema": [
-  512,
-  285
- ],
- "fachada": [
-  640,
-  490
- ],
- "logo-branca": [
-  640,
-  401
- ],
- "logo-rosa": [
-  640,
-  401
- ],
- "logotipo-branco": [
-  946,
-  192
- ],
- "logotipo-rosa": [
-  720,
-  146
- ],
- "nome-branco": [
-  946,
-  192
- ],
- "recepcao": [
-  660,
-  780
- ],
- "simbolo-branco": [
-  320,
-  304
- ],
- "simbolo-rosa": [
-  320,
-  304
- ],
- "dra-adelaine-avaliacao-gratuita": [
-  800,
-  1200
- ],
- "dra-adelaine-consulta-integrativa": [
-  800,
-  1200
- ],
- "dra-adelaine-lipo-ozonizada": [
-  800,
-  1200
- ],
- "dra-adelaine-ozonioterapia": [
-  800,
-  1200
- ],
- "dra-adelaine-vasinhos-peim": [
-  800,
-  1200
- ],
- "disbiose-zero-dra-adelaine": [
-  800,
-  1200
- ],
- "loja-home-care-empatia-humana": [
-  800,
-  1200
- ]
+  "adelaine-avatar": [
+    160,
+    160
+  ],
+  "adelaine-consultorio": [
+    337,
+    385
+  ],
+  "adelaine-retrato": [
+    900,
+    900
+  ],
+  "adelaine-vertical": [
+    900,
+    1333
+  ],
+  "adelaine-vertical-540": [
+    540,
+    800
+  ],
+  "avaliacao-pernas": [
+    512,
+    380
+  ],
+  "clinica-emblema": [
+    512,
+    285
+  ],
+  "fachada": [
+    1200,
+    900
+  ],
+  "logo-branca": [
+    640,
+    401
+  ],
+  "logo-rosa": [
+    640,
+    401
+  ],
+  "logotipo-branco": [
+    946,
+    192
+  ],
+  "logotipo-rosa": [
+    720,
+    146
+  ],
+  "nome-branco": [
+    946,
+    192
+  ],
+  "recepcao": [
+    660,
+    780
+  ],
+  "simbolo-branco": [
+    320,
+    304
+  ],
+  "simbolo-rosa": [
+    320,
+    304
+  ],
+  "dra-adelaine-avaliacao-gratuita": [
+    800,
+    1200
+  ],
+  "dra-adelaine-consulta-integrativa": [
+    800,
+    1200
+  ],
+  "dra-adelaine-lipo-ozonizada": [
+    800,
+    1200
+  ],
+  "dra-adelaine-ozonioterapia": [
+    800,
+    1200
+  ],
+  "dra-adelaine-vasinhos-peim": [
+    800,
+    1200
+  ],
+  "disbiose-zero-dra-adelaine": [
+    800,
+    1200
+  ],
+  "loja-home-care-empatia-humana": [
+    800,
+    1200
+  ],
+  "fachada-640": [
+    640,
+    480
+  ]
 }
