@@ -375,7 +375,7 @@ def schema_pessoa():
 
 
 def schema_site():
-    return {"@type": "WebSite", "@id": absoluto("#site"), "url": absoluto(), "name": S["nome"], "inLanguage": "pt-BR", "publisher": {"@id": absoluto("#clinica")}}
+    return {"@type": "WebSite", "@id": absoluto("#site"), "url": absoluto(), "name": S["nome"], "alternateName": ["Clínica Empatia Humana", "Empatia Humana - Conceito em Estética Integrativa"], "inLanguage": "pt-BR", "publisher": {"@id": absoluto("#clinica")}}
 
 
 def schema_faq(faq):
@@ -2612,7 +2612,7 @@ def llms():
         l += ["## %s" % f["nome"], "[Página da frente](%s): %s" % (absoluto(f["slug"] + "/"), f["resposta_direta"])]
         for sl in f["servicos"]:
             if sl in SERV:
-                l.append("- [%s](%s) (%s): %s" % (SERV[sl]["nome"], absoluto("tratamentos/%s/" % sl), preco_txt(SERV[sl]).lower(), SERV[sl]["resumo_card"]))
+                l.append("- [%s](%s) (%s): %s" % (SERV[sl]["nome"], absoluto("tratamentos/%s/" % sl), (lambda x: x[:1].lower() + x[1:])(preco_txt(SERV[sl])), SERV[sl]["resumo_card"]))
         l.append("")
     l += ["## Programas e desafios", "[Página](%s): %s" % (absoluto("programas-e-desafios/"), PROG["resposta_direta"])]
     for sl in PROG["programas"]:

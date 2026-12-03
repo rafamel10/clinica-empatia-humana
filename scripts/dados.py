@@ -34,7 +34,7 @@ SITE = {
         ("Sábado", "8h às 12h"),
         ("Domingo", "Fechado"),
     ],
-    "data_atualizacao": "2026-11-25",
+    "data_atualizacao": "2026-12-03",
     "avaliacoes_conferidas_em": "novembro de 2026",
     # Código de verificação do Google Search Console (só o content da meta tag). Vazio: não entra.
     "google_verificacao": "",
