@@ -6,3 +6,5 @@ __pycache__/
 
 # Briefing e material interno (têm dados de faturamento): nunca versionar
 docs/
+
+.vercel

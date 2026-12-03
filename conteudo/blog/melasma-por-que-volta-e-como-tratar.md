@@ -4,7 +4,7 @@ descricao: Entenda por que o melasma volta, o papel do sol, do calor e dos horm�
 categoria: Pele
 tratamento: limpeza-de-pele
 data: 2026-11-25
-tempo_leitura: 7
+atualizado: 2026-12-03
 resumo: O melasma volta porque é uma condição crônica. As células que produzem o pigmento da pele ficam mais sensíveis ao sol, à luz visível, ao calor e aos hormônios, e reagem de novo a cada estímulo. Ele não tem cura definitiva, mas tem controle: o tratamento combina proteção solar diária, que é a base, com procedimentos e cuidados em casa escolhidos na avaliação da pele.
 imagem: blog/melasma-por-que-volta-e-como-tratar
 imagem_alt: Pincel aplicando máscara no rosto durante um cuidado de pele
@@ -79,6 +79,16 @@ A limpeza de pele não clareia melasma, mas prepara a pele para os outros cuidad
 Hormônios, sono e estresse podem influenciar a pele. Por isso, a avaliação pergunta sobre anticoncepcional, gestação, remédios e rotina. Se o anticoncepcional parecer um gatilho, a conversa é com o seu ginecologista. Nunca suspenda por conta própria.
 
 Esse jeito de cuidar é o da [estética integrativa](/blog/estetica-integrativa-o-que-e/), que une o procedimento ao que acontece dentro do corpo.
+
+## O protocolo de controle do melasma na Empatia Humana
+
+No clima quente do Pará, ácidos fortes e procedimentos agressivos costumam inflamar a pele e trazer o efeito rebote. Por isso, o protocolo da clínica controla o melasma sem agredir, em três frentes:
+
+1. **Proteção de dentro para fora:** reposição de antioxidantes como glutationa, vitamina C, picnogenol e zinco, que ajudam a acalmar as células que produzem o pigmento. Ela pode ser feita por suplementação ou [soroterapia](/blog/soroterapia-e-ilib/), sempre indicada a partir dos seus exames.
+2. **Desinflamar a pele:** [ledterapia](/tratamentos/ilib-e-ledterapia/), luz que trabalha sem esquentar a pele, [ozônio facial](/tratamentos/ozonio-facial-e-olheiras/) para oxigenar o tecido e ativos clareadores suaves, como o ácido tranexâmico e os clareadores enzimáticos, escolhidos para a sua pele.
+3. **Reconstruir a barreira da pele:** hidratação profunda para a pele deixar de ficar sensível e reativa, porque pele irritada mancha mais.
+
+Tudo isso caminha junto com o protetor solar diário, que continua sendo a base.
 
 ## Quanto tempo leva para o melasma clarear?
 

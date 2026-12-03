@@ -1578,3 +1578,12 @@ body.menu-aberto .menu__atalhos a { color: var(--grafite-2); font-weight: 600; t
   .hero--v2 .hero__grade { grid-template-columns: minmax(0, 1fr); }
   .hero--v2 .hero__texto { min-width: 0; }
 }
+
+/* Citação nos artigos do blog (fala da Dra. Adelaine) */
+.texto-longo blockquote { margin: 1.6rem 0 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--rosa, #FDA1B3); background: #FBF4F5; border-radius: 0 .75rem .75rem 0; }
+.texto-longo blockquote p { margin-top: .5rem; font-family: var(--serif); font-size: 1.28rem; font-style: italic; line-height: 1.45; color: #4A4245; }
+.texto-longo blockquote p:first-child { margin-top: 0; font-family: inherit; font-size: .95rem; font-style: normal; letter-spacing: .02em; }
+.texto-longo blockquote p:first-child:last-child { font-family: var(--serif); font-size: 1.28rem; font-style: italic; }
+
+/* Quadro "tratamento relacionado" dentro do texto do post: o título não pode herdar a cor e o tamanho do parágrafo */
+.cta-post p.cta-post__titulo { margin-top: 0; font-family: var(--serif); font-size: 1.6rem; font-weight: 500; line-height: 1.15; color: var(--branco); }

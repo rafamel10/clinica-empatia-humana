@@ -1,53 +1,69 @@
 ---
-titulo: Consulta de estética integrativa: o que acontece em duas horas?
-seo_title: Consulta de estética integrativa: como funciona
-descricao: Saiba como funciona a consulta de estética integrativa da Empatia Humana, o que levar e quais são os limites do atendimento biomédico.
+titulo: Como funciona a Consulta de Estética Integrativa da Dra. Adelaine Barros Montel (passo a passo)
+seo_title: Consulta de estética integrativa: passo a passo | Empatia Humana
+descricao: Veja o passo a passo da Consulta de Estética Integrativa com a Dra. Adelaine Barros Montel (CRBM 1437): 2 horas de escuta, leitura de exames e plano por escrito, em Canaã dos Carajás.
 categoria: Estética integrativa
 tratamento: consulta-integrativa
 data: 2026-12-03
-tempo_leitura: 5
-resumo: Na Empatia Humana, a Consulta Estética Integrativa dura cerca de duas horas. A biomédica conversa sobre a história e a rotina da pessoa, analisa os exames apresentados e entrega um mapeamento por escrito; a consulta não substitui o médico.
-imagem: blog/estetica-integrativa-o-que-e
-imagem_alt: Ambiente de atendimento da Clínica Empatia Humana
+ordem: 8
+resumo: A Consulta de Estética Integrativa da Clínica Empatia Humana dura cerca de 2 horas e é conduzida pela biomédica Dra. Adelaine Barros Montel (CRBM 1437), em Canaã dos Carajás (PA). Inclui escuta completa da sua história, leitura dos seus exames laboratoriais, avaliação da pele e do corpo e a entrega de um plano por escrito, individualizado, com a ordem certa para começar.
+imagem: blog/consulta-estetica-integrativa-passo-a-passo
+imagem_alt: Dra. Adelaine Barros Montel no consultório, durante uma consulta
 ---
 
-A Consulta Estética Integrativa da Clínica Empatia Humana, em Canaã dos Carajás, é um atendimento de cerca de duas horas com a biomédica esteta. O encontro começa pela conversa sobre a queixa, o histórico e a rotina; depois, são analisados os exames que a pessoa levar e organizado um plano por escrito.
+Na **Clínica Empatia Humana**, existem duas portas de entrada, pensadas para respeitar o momento de cada pessoa. As duas são com a **Dra. Adelaine Barros Montel**, biomédica esteta e ozonioterapeuta (CRBM 4ª Região nº 1437), pós-graduada em Nutrição Ortomolecular.
 
-O atendimento não é uma consulta médica e não faz diagnóstico de doenças. Se alguma informação pedir investigação médica, a orientação é procurar o profissional adequado.
+## Muito além de uma simples avaliação estética
 
-## O que acontece durante a consulta?
+- **Avaliação inicial gratuita (cerca de 30 minutos):** ideal para conhecer a clínica, conversar sobre uma queixa pontual, como vasinhos, limpeza de pele, dor localizada ou gordura localizada, e sair sabendo qual procedimento é indicado para você.
+- **Consulta de Estética Integrativa completa (cerca de 2 horas):** uma investigação profunda da sua saúde como um todo. É indicada para quem busca uma transformação completa: emagrecimento saudável, inchaço que não passa, melasma resistente, cansaço constante, intestino desregulado ou rejuvenescimento global.
 
-O roteiro pode variar conforme cada pessoa, mas costuma incluir:
+A leitura dos exames faz parte da consulta completa, não da avaliação gratuita.
 
-1. **Conversa sobre a queixa:** o que incomoda, quando começou, o que já foi tentado e quais são as expectativas.
-2. **Histórico e rotina:** hábitos, procedimentos anteriores, medicamentos, suplementos e informações de saúde relevantes.
-3. **Leitura dos exames apresentados:** os exames são considerados dentro do contexto da consulta. A biomédica não substitui o médico que acompanha uma doença.
-4. **Mapeamento por escrito:** a pessoa recebe um resumo do caso e a proposta de próximos passos, que pode incluir cuidados em casa, tratamentos da clínica ou encaminhamento a outro profissional.
+## O que acontece durante as 2 horas de consulta?
 
-O plano não obriga a pessoa a iniciar um procedimento. É possível levar as informações para casa, tirar dúvidas e decidir depois.
+1. **Escuta ativa e mapeamento da sua história:** a Dra. Adelaine conversa com calma sobre o seu sono, a digestão, o nível de estresse, a rotina de trabalho, o histórico familiar, os procedimentos que você já fez e os seus objetivos estéticos.
+2. **Leitura funcional dos exames laboratoriais:** os seus exames são lidos com atenção, não só para ver se estão "dentro da referência", mas para entender o que dizem sobre a sua energia e a sua vitalidade. Ferritina, vitamina B12, vitamina D, homocisteína, tireoide e marcadores de inflamação entram nessa conversa. A Dra. Adelaine tem habilitação registrada em Patologia Clínica (Análises Clínicas) e dá cursos de interpretação de exames para outros profissionais.
+3. **Avaliação física e estética:** pele, circulação das pernas, retenção de líquido, tensões musculares e as áreas que te incomodam são examinadas de perto.
+4. **Plano terapêutico por escrito:** você recebe o estudo do seu caso e um roteiro claro, na ordem em que faz sentido começar: cuidados em casa, orientação nutricional, suplementação ou [soroterapia](/tratamentos/soroterapia/), sessões na clínica e, quando necessário, a orientação de procurar outro especialista.
 
-## O que levar e como se preparar?
+Quando faz sentido para o seu caso, o [Teste de Biorressonância](/tratamentos/biorressonancia/), uma prática complementar e não invasiva, pode entrar no plano como complemento. Ele não é exame diagnóstico e não substitui os exames laboratoriais.
 
-Se tiver exames recentes, leve-os, mesmo que o resultado esteja dentro da referência do laboratório. Também ajuda anotar os medicamentos e suplementos usados, as principais dúvidas e há quanto tempo a queixa existe.
+## O que levar para a consulta?
 
-Não suspenda remédios nem comece vitaminas ou procedimentos antes de conversar com o profissional que acompanha sua saúde.
+- Exames de sangue recentes, mesmo os que vieram "normais";
+- a lista de remédios, vitaminas e suplementos que você usa;
+- anotações sobre o que te incomoda e há quanto tempo;
+- as suas dúvidas, porque aqui dá tempo de perguntar tudo.
 
-## Consulta e avaliação inicial são diferentes
+Não suspenda remédios por conta própria antes da consulta. A consulta estética integrativa caminha junto com o seu médico, nunca no lugar dele.
 
-A consulta completa dura cerca de duas horas e inclui o mapeamento do caso. A avaliação inicial de 30 minutos informada pela clínica é uma conversa mais breve para entender o que a pessoa procura e orientar o próximo passo. Confirme pelo WhatsApp as condições e os valores vigentes antes de agendar.
+## Por que tanto tempo de consulta?
 
-Veja também [o que é estética integrativa](/blog/estetica-integrativa-o-que-e/) e a página da [Consulta Estética Integrativa](/tratamentos/consulta-integrativa/).
+Porque é impossível entender uma pessoa em 10 minutos. O tempo é a base do [atendimento com empatia humana](/blog/empatia-humana-na-saude/): é nele que aparecem os detalhes que mudam o plano, como o remédio para o estômago que atrapalha a absorção de vitaminas ou a rotina que explica o inchaço de fim de tarde.
+
+É também o que diferencia a [estética integrativa](/blog/estetica-integrativa-o-que-e/) de um atendimento comum: o foco não é vender um procedimento, é montar o caminho certo para você.
+
+## Como agendar a consulta com a Dra. Adelaine
+
+A consulta é feita na Clínica Empatia Humana, na Rua Círio de Nazaré, 558, salas 1 e 2, no Centro de Canaã dos Carajás (PA), de segunda a sábado, das 8h às 20h. O valor é informado pelo WhatsApp antes de você agendar.
+
+Se você vem de Parauapebas, Curionópolis ou outra cidade da região, separe seus exames mais recentes para aproveitar bem as 2 horas.
 
 ## Perguntas frequentes
 
-### A consulta é com médica?
+### Qual é a diferença entre a avaliação gratuita e a consulta integrativa?
 
-Não. É um atendimento com biomédica esteta e não substitui consulta médica, diagnóstico ou tratamento de doenças.
+A avaliação gratuita dura cerca de 30 minutos e serve para indicar o procedimento certo para uma queixa. A Consulta de Estética Integrativa dura cerca de 2 horas, inclui a leitura dos seus exames e termina com um plano completo por escrito.
 
 ### Preciso levar exames?
 
-Se você tiver exames recentes, leve-os. A equipe pode orientar pelo WhatsApp como se preparar para o seu caso.
+Se tiver exames recentes, leve. Eles fazem parte da análise. Se não tiver, avise ao agendar: a equipe orienta como se preparar.
 
-### Saio com um tratamento marcado?
+### Saio da consulta com tratamento marcado?
 
-Não necessariamente. A consulta organiza as informações e apresenta uma proposta. A decisão de realizar qualquer procedimento é sua.
+Você sai com o plano por escrito e sabendo por onde começar. A decisão de iniciar cada procedimento é sua, com calma e com informação.
+
+### A consulta substitui o médico?
+
+Não. É um atendimento com biomédica esteta, que trabalha junto com o seu médico. Se algum exame pedir investigação, a orientação é procurar o especialista indicado.

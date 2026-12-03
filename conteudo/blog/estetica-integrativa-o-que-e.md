@@ -5,7 +5,7 @@ descricao: Saiba o que é estética integrativa, como ela une procedimentos, exa
 categoria: Estética integrativa
 tratamento: consulta-integrativa
 data: 2026-11-25
-tempo_leitura: 6
+atualizado: 2026-12-03
 resumo: Estética integrativa é uma forma de cuidar da aparência que também olha para o que acontece dentro do corpo, como intestino, alimentação, sono, estresse e exames laboratoriais. Em vez de tratar só a queixa visível, ela busca entender o que contribui para ela e monta um plano que une procedimentos e hábitos. Ela não substitui o acompanhamento médico.
 imagem: blog/estetica-integrativa-o-que-e
 imagem_alt: Toalhas, vela e mel em um ambiente de spa
@@ -43,9 +43,19 @@ Porque a pele, a gordura, o inchaço e a disposição não vivem separados do re
 
 Isso não quer dizer que todo incômodo estético tem uma causa escondida. Às vezes, é genética ou o tempo passando, e tudo bem. A avaliação ajuda a separar uma coisa da outra e evita que você gaste tempo, energia e dinheiro no caminho errado.
 
+## Por que tratar só a superfície não resolve?
+
+Imagine pintar uma parede com infiltração. Por melhor que seja a tinta, em poucas semanas a mancha volta e a pintura descasca. Com o corpo acontece algo parecido:
+
+- tratar o **melasma** só com ácidos, sem cuidar da inflamação, do calor e da proteção diária, faz a mancha voltar;
+- estimular o **colágeno** num corpo com falta de vitamina C, zinco, ferro e proteína dá uma resposta abaixo do esperado;
+- tentar reduzir **gordura localizada e celulite** com o intestino preso e inflamado atrapalha a drenagem e o metabolismo.
+
+É por isso que, na Empatia Humana, o lema é **tratando de dentro para fora**: o procedimento faz mais efeito quando o corpo está preparado para responder a ele.
+
 ## Como é a consulta de estética integrativa?
 
-A [consulta integrativa da Empatia Humana](/tratamentos/consulta-integrativa/) é feita pela Dra. Adelaine Barros Montel e tem três partes:
+A [consulta integrativa da Empatia Humana](/tratamentos/consulta-integrativa/) é feita pela Dra. Adelaine Barros Montel, dura cerca de 2 horas e tem três partes (veja o [passo a passo completo](/blog/consulta-estetica-integrativa-passo-a-passo/)):
 
 1. **Histórico**: você conta o que incomoda, há quanto tempo, o que já tentou, como é sua rotina, sua alimentação, seu sono e sua saúde.
 2. **Exames laboratoriais**: a Dra. Adelaine analisa seus exames para enxergar o que o espelho não mostra.
@@ -61,17 +71,16 @@ Exames de sangue mostram coisas que não aparecem por fora, e uma leitura cuidad
 
 Interpretar exames na estética não é dar diagnóstico de doença. Se algum resultado pede investigação, o caminho certo é o médico da especialidade.
 
-## Quais tratamentos podem entrar num plano integrativo?
+## A metodologia da Clínica Empatia Humana, Conceito em Estética Integrativa
 
-Depende do que a consulta mostrar. Nem todo mundo precisa de tudo, e o plano é sempre individual. Na Empatia Humana, entre as opções estão:
+Sob a responsabilidade da Dra. Adelaine Barros Montel (CRBM 1437), a clínica une quatro frentes num único plano. Nem todo mundo precisa de tudo: o que entra no seu plano depende do que a consulta mostrar.
 
-- ozonioterapia, em diferentes vias de aplicação;
-- [soroterapia e vitaminas injetáveis](/tratamentos/soroterapia/), quando há indicação;
-- cuidado com o intestino, como o programa Disbiose Zero e a massagem visceral;
-- PEIM integrativo e ozônio para vasinhos e microvarizes;
-- lipo ozonizada e hidrolipoclasia para gordura localizada;
-- limpeza de pele, peelings, microagulhamento, skinbooster e tratamento de melasma;
-- drenagem linfática e massagem relaxante.
+1. **Saúde intestinal e metabólica:** cuidado com a microbiota no programa [Disbiose Zero](/blog/programa-disbiose-zero/), alimentação que desinflama, massagem visceral e apoio à rotina do intestino.
+2. **Nutrição celular e ortomolecular:** reposição de vitaminas, minerais e aminoácidos com [soroterapia](/tratamentos/soroterapia/) e suplementação indicada a partir dos seus exames.
+3. **Terapias de oxigenação e regeneração:** [ozonioterapia](/blog/ozonioterapia-em-canaa-dos-carajas/) em diferentes vias, ILIB e [terapia neural](/blog/terapia-neural-e-liberacao-miofascial/), para dor, circulação e bem-estar.
+4. **Estética avançada de precisão:** PEIM integrativo para vasinhos, lipo ozonizada, aplicação de enzimas, hidrolipoclasia, microagulhamento, skinbooster, peelings, limpeza de pele e drenagem linfática, feitos sobre um corpo em equilíbrio.
+
+Para entender a filosofia por trás do nome da clínica, leia [o que é empatia humana na saúde](/blog/empatia-humana-na-saude/).
 
 ## Estética integrativa substitui o médico?
 

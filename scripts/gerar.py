@@ -26,7 +26,7 @@ S = dados.SITE
 DRA = dados.DRA
 BASE = S["base"]
 URL = S["url"].rstrip("/")
-VERSAO = "17"  # aumente a cada publicação que mudar CSS ou JS
+VERSAO = "18"  # aumente a cada publicação que mudar CSS ou JS
 HOJE = S["data_atualizacao"]
 TRAT = {t["slug"]: t for t in dados.TRATAMENTOS}
 SEM_CUSTO = bool(getattr(dados, "AVALIACAO_SEM_CUSTO", False))
@@ -120,8 +120,14 @@ def md_para_html(md):
     """Devolve (html, faq, toc). O FAQ é a seção '## Perguntas frequentes' com perguntas em ###."""
     linhas = md.replace("\r\n", "\n").split("\n")
     out, faq, toc = [], [], []
-    para, lista, tipo_lista = [], [], None
+    para, lista, tipo_lista, cit = [], [], None, []
     em_faq, faq_q, faq_r = False, None, []
+
+    def fecha_cit():
+        nonlocal cit
+        if cit:
+            out.append("<blockquote>%s</blockquote>" % "".join("<p>%s</p>" % inline(x) for x in cit if x))
+            cit = []
 
     def fecha_para():
         nonlocal para
@@ -152,7 +158,11 @@ def md_para_html(md):
     for ln in linhas:
         s = ln.rstrip()
         if not s.strip():
-            fecha_para(); fecha_lista(); continue
+            fecha_para(); fecha_lista(); fecha_cit(); continue
+        if s.startswith(">"):
+            fecha_para(); fecha_lista()
+            cit.append(s[1:].strip()); continue
+        fecha_cit()
         m = re.match(r"^(#{2,3})\s+(.*)$", s)
         if m:
             fecha_para(); fecha_lista()
@@ -183,7 +193,7 @@ def md_para_html(md):
             lista[-1] += " " + s.strip(); continue
         fecha_lista()
         para.append(s)
-    fecha_para(); fecha_lista(); fecha_faq()
+    fecha_para(); fecha_lista(); fecha_cit(); fecha_faq()
     return "\n".join(out), faq, toc
 
 
@@ -1969,11 +1979,15 @@ def pagina_post(p):
 
     capa = ""
     if p.get("imagem"):
-        credito = esc(p.get("foto_autor", ""))
-        if p.get("foto_link"):
-            credito = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(p["foto_link"]), credito)
-        capa = '<figure class="post__capa">%s<figcaption>Foto ilustrativa: %s / Unsplash</figcaption></figure>' % (
-            foto_post(p, "post__capa-img", "(min-width: 48rem) 46rem, 100vw", capa=True), credito)
+        # crédito só para foto de banco de imagens; foto da própria clínica não leva legenda
+        legenda = ""
+        if p.get("foto_autor"):
+            credito = esc(p["foto_autor"])
+            if p.get("foto_link"):
+                credito = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(p["foto_link"]), credito)
+            legenda = "<figcaption>Foto ilustrativa: %s / Unsplash</figcaption>" % credito
+        capa = '<figure class="post__capa">%s%s</figure>' % (
+            foto_post(p, "post__capa-img", "(min-width: 48rem) 46rem, 100vw", capa=True), legenda)
 
     # o botão do tratamento entra depois do 2º subtítulo
     corpo_post = p["html"]
