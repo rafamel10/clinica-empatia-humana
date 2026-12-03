@@ -134,6 +134,19 @@ def marca():
 
     icone(64, True).save(os.path.join(IMG, "favicon.png"))
     icone(180, False).convert("RGB").save(os.path.join(IMG, "apple-touch-icon.png"))
+    ico = icone(64, True)
+    for lado in (48, 96, 192, 512):
+        icone(lado, True).save(os.path.join(IMG, "favicon-%s.png" % lado))
+    ico.save(os.path.join(RAIZ, "favicon.ico"), format="ICO",
+             sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+
+    lp_assets = os.path.join(RAIZ, "lp-cursos", "assets")
+    os.makedirs(lp_assets, exist_ok=True)
+    for lado in (48, 96, 192, 512):
+        icone(lado, True).save(os.path.join(lp_assets, "favicon-%s.png" % lado))
+    ico.save(os.path.join(lp_assets, "favicon.ico"), format="ICO",
+             sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    icone(180, False).convert("RGB").save(os.path.join(lp_assets, "apple-touch-icon.png"))
     # logo quadrado para os dados estruturados (como a foto de perfil da clínica)
     q = Image.new("RGB", (512, 512), ROSA)
     lb = logo_branca.resize((400, round(logo_branca.height * 400 / logo_branca.width)), Image.LANCZOS)

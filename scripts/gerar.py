@@ -419,8 +419,12 @@ def head(titulo, descricao, caminho, grafo, imagem="assets/img/og-empatia.jpg", 
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Clínica Empatia Humana em Canaã dos Carajás, com a Dra. Adelaine Montel">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="{base}assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
+  <link rel="icon" href="{base}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="{base}assets/img/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="{base}assets/img/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{base}assets/img/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="{base}assets/img/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{base}assets/img/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Blog da Dra. Adelaine Montel" href="{base}blog/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
