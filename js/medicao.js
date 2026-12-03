@@ -7,8 +7,11 @@
   var w = window, d = document;
   var cfg = w.EMPATIA || {};
   var CHAVE = "empatiaCookies";
-  var temGtm = /^GTM-[A-Z0-9]+$/.test(cfg.gtmId || "");
-  var temPixel = /^\d{6,20}$/.test(cfg.pixelId || "");
+  /* Só mede no domínio de verdade (e subdomínios): testes locais e prévias da Vercel não entram no GA4.
+     Para testar a medição fora dele, abra a página com ?medir=1 */
+  var hostOk = /(^|\.)empatiahumana\.com\.br$/.test(w.location.hostname) || /[?&]medir=1/.test(w.location.search);
+  var temGtm = hostOk && /^GTM-[A-Z0-9]+$/.test(cfg.gtmId || "");
+  var temPixel = hostOk && /^\d{6,20}$/.test(cfg.pixelId || "");
   var modoAviso = cfg.cookies !== "consentimento";
 
   w.dataLayer = w.dataLayer || [];
