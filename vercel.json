@@ -80,6 +80,15 @@
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/assets/guias/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

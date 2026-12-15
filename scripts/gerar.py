@@ -75,6 +75,7 @@ QUIZ_CAMINHO = "descubra-seu-tratamento/"
 PRESENTE_CAMINHO = "presente/"
 GUIA = PAGS["guia"]
 GUIA_CAMINHO = "guia-cuidados-pos-procedimento/"
+GACNE = PAGS["guia-acne"]             # e-book de acne e oleosidade: página de captação + entrega do PDF
 LOJA = PAGS["loja"]
 PAI = {f["slug"]: (f["nome"], f["slug"] + "/") for f in FRENTES}
 PAI.update({"programas-e-desafios": ("Programas e desafios", "programas-e-desafios/"), "spa-e-bem-estar": ("Spa e bem-estar", "spa/")})
@@ -628,7 +629,7 @@ def rodape():
           <li><a href="{clinica}">A clínica</a></li><li><a href="{trats}">Procedimentos</a></li><li><a href="{loja}">Produtos</a></li>
           <li><a href="{blog}">Blog</a></li><li><a href="{contato}">Contato</a></li><li><a href="{deps}">Depoimentos</a></li>
           <li><a href="{quiz}">Descubra seu tratamento</a></li><li><a href="{presente}">Vale-presente</a></li>
-          <li><a href="{cursos}">Cursos</a></li><li><a href="{guia}">Guia gratuito</a></li><li><a href="{parau}">Pacientes de Parauapebas</a></li>
+          <li><a href="{cursos}">Cursos</a></li><li><a href="{gacne}">Guia gratuito: acne e oleosidade</a></li><li><a href="{guia}">Guia pós-procedimento</a></li><li><a href="{parau}">Pacientes de Parauapebas</a></li>
         </ul>
       </nav>
     </div>
@@ -641,7 +642,7 @@ def rodape():
 </footer>""".format(base=BASE, lw=lw, lh=lh, lema=esc(dados.SLOGAN), end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"], maps=esc(S["maps"]),
                     wa_link=esc(link_agendar(dados.HERO["whatsapp_msg"])), sw=SVG_WHATS, tel=S["telefone"], insta=S["instagram_clinica"], insta_d=S["instagram_dra"], si=SVG_INSTA,
                     clinica=link("a-clinica/"), trats=link("tratamentos/"), loja=link("loja/"), blog=link("blog/"), contato=link("contato/"), deps=link("depoimentos/"),
-                    cursos=link("cursos/"), guia=link(GUIA_CAMINHO), parau=link("pacientes-de-parauapebas/"), quiz=link(QUIZ_CAMINHO), presente=link(PRESENTE_CAMINHO),
+                    cursos=link("cursos/"), guia=link(GUIA_CAMINHO), gacne=link(GACNE["caminho"]), parau=link("pacientes-de-parauapebas/"), quiz=link(QUIZ_CAMINHO), presente=link(PRESENTE_CAMINHO),
                     dra=DRA["nome_completo"], razao=S["razao"], cnpj=S["cnpj"], priv=link("politica-de-privacidade.html"))
 
 
@@ -687,7 +688,7 @@ def modal_e_barra(interesse="", data_pagina=""):
     B = H2["barra"]
     rot = B["loja"] if data_pagina == "loja" else B["contato"] if data_pagina == "contato" else B["padrao"]
     msg = LOJA.get("whatsapp_msg") if data_pagina == "loja" and LOJA.get("whatsapp_msg") else mensagem_whats(interesse)
-    return janela_contato() + "\n" + (popup_saida() if data_pagina not in ("quiz", "presente") else "") + """<div class="barra-fixa" data-barra-fixa>
+    return janela_contato() + "\n" + (popup_saida() if data_pagina not in ("quiz", "presente", "guia-acne") else "") + """<div class="barra-fixa" data-barra-fixa>
   <a class="botao botao--escuro botao--cheio" href="{href}" data-agendar data-origem="barra_fixa" target="_blank" rel="noopener">{svg}<span>{rot}</span></a>
 </div>
 <script src="{base}js/site.js?v={v}" defer></script>""".format(base=BASE, v=VERSAO, svg=SVG_WHATS, rot=esc(rot), href=esc(link_agendar(msg)))
@@ -1411,6 +1412,120 @@ def pagina_guia():
     return pagina(head(P["seo"]["title"], P["seo"]["description"], caminho, grafo, robots="noindex, follow"), corpo, data_pagina="guia")
 
 
+CSS_GACNE = """
+  <style>
+  .ga__grade{display:grid;gap:1.75rem;align-items:center}
+  .ga h1{max-width:17ch;font-size:clamp(2rem,1.5rem + 2.4vw,3.4rem)}
+  .ga__capa{width:min(62%,17rem);margin:0 auto;aspect-ratio:1/1.4142;border-radius:4px 10px 10px 4px;box-shadow:0 22px 44px rgba(74,66,69,.28);transform:rotate(2.5deg);display:block;height:auto}
+  .ga .form-lead{padding:1.5rem;border-radius:var(--raio-g);background:var(--branco);box-shadow:var(--sombra)}
+  .ga__dicas,.ga__graus{list-style:none;padding:0;margin:1.75rem 0 0;display:grid;gap:1rem}
+  .ga__dicas li{padding:1.4rem;border-radius:var(--raio-g);background:var(--creme)}
+  .ga__dicas h3{margin-bottom:.4rem}
+  .ga__graus li{padding:.9rem 0;border-top:1px solid var(--linha)}
+  .ga__graus strong{display:block}
+  .ga__entrega{display:grid;gap:2rem;align-items:center}
+  .ga__grade>.ga__capa{order:3}
+  .ga__entrega .botao,.centro .botao{justify-content:center;padding-inline:1.9rem}
+  .largura--texto h2+p{margin-top:.9rem}.largura--texto p+p{margin-top:1rem}.ga__graus+.cartao-atencao{margin-top:1.25rem}
+  @media (min-width:56em){.ga__grade{grid-template-columns:1.15fr .7fr 1fr;gap:2.5rem}.ga__grade>.ga__capa{order:0}.ga__capa{width:100%}.ga__dicas{grid-template-columns:repeat(3,1fr)}.ga__entrega{grid-template-columns:1.3fr .7fr;gap:4rem}}
+  </style>"""
+
+
+def capa_guia_acne(prioridade=False):
+    return '<img class="ga__capa" src="%s" width="600" height="848" alt="Capa do guia 15 dicas para melhorar a acne e controlar a oleosidade, da Dra. Adelaine Montel" %s>' % (
+        link("assets/img/guia-acne-capa.webp"), 'fetchpriority="high"' if prioridade else 'loading="lazy"')
+
+
+def formulario_guia_acne(prefixo, origem):
+    """Mesmo formulário do guia pós-procedimento, com o destino e os textos do e-book."""
+    G, V = GACNE, GUIA["bloco"]
+    f = formulario_guia(prefixo, origem)
+    for a, b in ((link(GUIA_CAMINHO), link(G["material"])), ("Guia de cuidados pós-procedimento", "Guia acne e oleosidade"), (esc(V["botao"]), esc(G["botao"])),
+                 (esc(V["sucesso"]), esc(G["sucesso"])), (esc(V["privacidade"].replace(" Veja a política de privacidade.", "")), esc(G["privacidade"]))):
+        assert a in f, a
+        f = f.replace(a, b)
+    return f.replace('novalidate>', 'novalidate>\n  <h2 class="form-lead__titulo">Receba agora, grátis</h2>', 1)
+
+
+def convite_guia_acne(origem):
+    """Faixa que leva ao e-book, nas páginas e posts de pele."""
+    return """<section class="faixa-cta" aria-label="Guia gratuito de acne e oleosidade">
+  <div class="largura faixa-cta__grade">
+    <div><p class="faixa-cta__titulo">Guia gratuito: 15 dicas para <em>acne e oleosidade</em></p><p class="faixa-cta__texto">A rotina de casa, a alimentação e os hábitos que a Dra. Adelaine indica, em PDF.</p></div>
+    <a class="botao botao--escuro" href="{h}" data-origem="{o}"><span>Baixar o guia grátis</span></a>
+  </div>
+</section>""".format(h=link(GACNE["caminho"]), o=origem)
+
+
+def pagina_guia_acne():
+    G = GACNE
+    caminho = G["caminho"]
+    faq = [tuple(x) for x in G["faq"]]
+    corpo = """
+<section class="cabeca-pagina ga" id="baixar" data-hero>
+  <div class="largura">
+    {mig}
+    <div class="ga__grade">
+      <div>{rot}<h1>{h1}</h1><p class="cabeca-pagina__texto">{intro}</p>{itens}</div>
+      {capa}
+      <div>{form}</div>
+    </div>
+  </div>
+</section>
+<section class="secao secao--branca" aria-labelledby="dicas-titulo"><div class="largura">
+  {rot2}<h2 id="dicas-titulo">3 dicas do guia para <em>começar hoje</em></h2>
+  <ol class="ga__dicas">{dicas}</ol>
+  <p class="centro"><a class="botao botao--escuro" href="#baixar" data-origem="guia_acne_meio"><span>Baixar as 15 dicas</span></a></p>
+</div></section>
+<section class="secao secao--creme" aria-labelledby="graus-titulo"><div class="largura largura--texto">
+  <h2 id="graus-titulo">O que é acne e quais são <em>os 5 graus</em></h2>
+  <p>A acne é uma inflamação do folículo do pelo e da glândula que produz o sebo. Ela tem mais de uma causa: o poro entope, a oleosidade aumenta e as bactérias da pele se multiplicam. Vai de cravos até lesões que deixam cicatriz.</p>
+  <ul class="ga__graus">{graus}</ul>
+  <p class="cartao-atencao">Nos graus 3, 4 e 5, procure também um médico dermatologista. As dicas do guia complementam o tratamento, não substituem.</p>
+</div></section>
+<section class="secao secao--branca" aria-labelledby="limpeza-titulo"><div class="largura largura--texto">
+  <h2 id="limpeza-titulo">E quando a rotina de casa <em>não alcança</em>?</h2>
+  <p>A <a href="{limpeza}">limpeza de pele</a> remove cravos, impurezas e células mortas. Na Empatia Humana, em Canaã dos Carajás, ela começa por uma avaliação gratuita. Veja também <a href="{post}">de quanto em quanto tempo fazer limpeza de pele</a> e os outros <a href="{pele}">tratamentos para a pele</a>.</p>
+  <p>O guia foi escrito pela <a href="{dra}">Dra. Adelaine Montel</a>, biomédica esteta e ozonioterapeuta, CRBM 4ª Região nº 1437.</p>
+</div></section>
+{duvidas}
+""".format(mig=migalhas_html([("Início", ""), ("Guia de acne e oleosidade", caminho)]), rot=rotulo("Guia gratuito"), h1=G["h1"], intro=esc(G["intro"]), itens=lista_check(G["itens"]),
+           capa=capa_guia_acne(True), form=formulario_guia_acne("ga", "guia_acne"), rot2=rotulo("Uma amostra"),
+           dicas="".join("<li><h3>%s</h3><p>%s</p></li>" % (esc(a), esc(b)) for a, b in G["dicas"]),
+           graus="".join("<li><strong>%s</strong>%s</li>" % (esc(a), esc(b)) for a, b in G["graus"]),
+           limpeza=link("tratamentos/limpeza-de-pele/"), post=link("blog/limpeza-de-pele-de-quanto-em-quanto-tempo/"), pele=link("pele-e-rejuvenescimento/"), dra=link("dra-adelaine-montel/"),
+           duvidas=secao_duvidas(faq, "Perguntas sobre <em>acne e oleosidade</em>"))
+    faq_txt = [(q, __import__("re").sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a)) for q, a in faq]
+    livro = {"@type": "Book", "name": "15 dicas para melhorar a acne e controlar a oleosidade", "bookFormat": "https://schema.org/EBook", "numberOfPages": 16, "inLanguage": "pt-BR", "isAccessibleForFree": True,
+             "author": {"@type": "Person", "name": DRA["nome_completo"], "url": absoluto("dra-adelaine-montel/")}, "publisher": {"@id": absoluto("#clinica")}, "image": absoluto("assets/img/guia-acne-capa.webp")}
+    grafo = [schema_pagina(caminho, "Guia gratuito de acne e oleosidade", extra={"dateModified": G["atualizado"], "mainEntity": livro}), schema_clinica(), schema_site(), schema_faq(faq_txt),
+             schema_migalhas([("Início", ""), ("Guia de acne e oleosidade", caminho)])]
+    html = pagina(head(G["seo"]["title"], G["seo"]["description"], caminho, grafo, imagem="assets/img/guia-acne-og.jpg", extra=CSS_GACNE), corpo, data_pagina="guia-acne")
+    # Aqui a barra fixa do celular leva ao formulário do guia, e não ao WhatsApp
+    i = html.index('<div class="barra-fixa"')
+    j = html.index("</div>", i)
+    return html[:i] + '<div class="barra-fixa" data-barra-fixa>\n  <a class="botao botao--escuro botao--cheio" href="#baixar" data-origem="barra_fixa"><span>Baixar o guia grátis</span></a>\n' + html[j:]
+
+
+def pagina_guia_acne_material():
+    G = GACNE
+    caminho = G["material"]
+    corpo = """
+<section class="cabeca-pagina ga"><div class="largura ga__entrega">
+  <div>{rot}<h1>Seu guia <em>está aqui</em></h1>
+  <p class="cabeca-pagina__texto">Baixe o PDF e salve no celular. Comece pelas dicas 1 e 3, que já dá para fazer hoje.</p>
+  <div class="hero__acoes"><a class="botao botao--escuro" href="{pdf}" target="_blank" rel="noopener" data-origem="baixar_pdf"><span>Abrir o guia em PDF</span></a></div></div>
+  {capa}
+</div></section>
+<section class="secao secao--branca"><div class="largura largura--texto">
+  {rot2}<h2>Limpeza de pele com <em>até 30% de desconto</em></h2>
+  <p>Para quem baixou o guia. A sessão inclui avaliação da pele, higienização, esfoliação, extração de cravos, máscara, hidratação e orientações para casa. Confira as condições pelo WhatsApp.</p>
+  <p>{b}</p>
+</div></section>
+""".format(rot=rotulo("Guia liberado"), rot2=rotulo("Seu presente"), pdf=link(G["pdf"]), capa=capa_guia_acne(True), b=botao_agendar("Quero meu desconto", "guia_acne_presente", G["whatsapp_msg"]))
+    return pagina(head("Seu guia de acne e oleosidade | Empatia Humana", G["seo"]["description"], caminho, [schema_pagina(caminho, "Guia de acne e oleosidade"), schema_site()], robots="noindex, follow", extra=CSS_GACNE), corpo, data_pagina="guia-acne")
+
+
 def pagina_tratamento(t):
     caminho = "tratamentos/%s/" % t["slug"]
     chips = "".join("<li>%s</li>" % esc(c) for c in t["chips"])
@@ -2035,6 +2150,7 @@ def pagina_post(p):
     </aside>
   </div>
 </article>
+{convite}
 <section class="secao secao--creme" aria-labelledby="rel-titulo">
   <div class="largura">
     <div class="cabeca"><h2 id="rel-titulo">Continue <em>lendo</em></h2></div>
@@ -2046,6 +2162,7 @@ def pagina_post(p):
            base=BASE, sobre=link("dra-adelaine-montel/"), data=data_br(p.get("data", "")), tl=p["tempo_leitura"], resumo=inline(p.get("resumo", "")),
            toc_html=('<nav class="indice-post" aria-label="Neste post"><p class="indice-post__titulo">Neste post</p><ol>%s</ol></nav>' % toc) if len(p["toc"]) > 2 else "",
            html=corpo_post, cta_fim=cta_fim, faq=faq, capa=capa, b_lateral=botao("Quero saber", "post_lateral", interesse, "botao--rosa"), lateral_trats=lateral_trats, rel=rel,
+           convite=convite_guia_acne("post_guia_acne") if p["slug"] in GACNE["convite_posts"] else "",
            faixa=cta_faixa("Quer conversar sobre o seu caso?", "A equipe passa valores e horários pelo WhatsApp.", interesse, "faixa_post"))
     grafo = [
         {"@type": "BlogPosting", "@id": absoluto(caminho + "#post"), "headline": p["titulo"], "description": p.get("descricao", ""), "abstract": p.get("resumo", ""),
@@ -2316,7 +2433,7 @@ def pagina_servico(sv):
         cab_inv=secao_cabeca("Investimento", "Quanto custa", inv.get("texto", ""), "inv-titulo"), variacoes=variacoes, pagamento=pagamento_html(),
         cta3=botao_agendar(CTA, "investimento", msg),
         antes_depois=antes_depois_html(sv.get("antes_depois") or []),
-        duvidas=secao_duvidas(faq, "Perguntas sobre <em>%s</em>" % esc(sv["nome"]), ident="faq", interesse=sv["nome"]),
+        duvidas=(convite_guia_acne("servico_guia_acne") if sl in GACNE["convite_servicos"] else "") + secao_duvidas(faq, "Perguntas sobre <em>%s</em>" % esc(sv["nome"]), ident="faq", interesse=sv["nome"]),
         relacionados=('<section class="secao secao--branca" aria-labelledby="rel-titulo"><div class="largura">%s%s</div></section>' % (
             secao_cabeca("Veja também", "Outros tratamentos", "", "rel-titulo"), lista_servicos(rel))) if rel else "",
         faixa=cta_faixa("Comece pela <em>avaliação gratuita</em>", "A biomédica ouve você e indica o que faz sentido para o seu caso, em Canaã dos Carajás.", sv["nome"], "faixa_final"),
@@ -2371,7 +2488,7 @@ def pagina_frente(f):
            cab_ident=secao_cabeca("Para quem é", "Você se reconhece?", "", "ident-titulo"), ident=lista_check(f["identificacao"]),
            cab_lista=secao_cabeca("Tratamentos", "Tratamentos para <em>%s</em>" % esc(f["nome"].lower()), "Toque em um tratamento para ver como funciona, quanto tempo leva e o investimento.", "lista-titulo"),
            lista=lista_servicos(f["servicos"], destaque=f.get("destaque")), outros=outros, pagamento=pagamento_html(),
-           duvidas=secao_duvidas(faq, "Dúvidas sobre <em>%s</em>" % esc(f["nome"].lower()), ident="faq", interesse=f["nome"].lower()),
+           duvidas=(convite_guia_acne("frente_guia_acne") if f["slug"] == "pele-e-rejuvenescimento" else "") + secao_duvidas(faq, "Dúvidas sobre <em>%s</em>" % esc(f["nome"].lower()), ident="faq", interesse=f["nome"].lower()),
            faixa=cta_faixa("Não sabe qual escolher?", "Na avaliação gratuita, a biomédica ouve você e indica o caminho para o seu caso.", f["nome"].lower(), "faixa_final"))
     grafo = [schema_pagina(caminho, f["h1"], "CollectionPage", {"description": f["seo"]["description"], "mainEntity": {"@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": absoluto("tratamentos/%s/" % sl), "name": SERV[sl]["nome"]} for i, sl in enumerate([x for x in f["servicos"] if x in SERV])]}}),
@@ -2568,7 +2685,7 @@ def urls_do_site():
     u += [("programas-e-desafios/", "0.8"), ("spa/", "0.7"), ("equipe/", "0.8"), ("loja/", "0.7")]
     u += [("tratamentos/%s/" % sl, "0.8") for sl in SERV]
     u += [("a-clinica/", "0.8"), ("dra-adelaine-montel/", "0.8"), ("depoimentos/", "0.7"), ("contato/", "0.7"),
-          ("pacientes-de-parauapebas/", "0.7"), ("blog/", "0.8"), ("cursos/", "0.6"), (QUIZ_CAMINHO, "0.7"), (PRESENTE_CAMINHO, "0.7")]
+          ("pacientes-de-parauapebas/", "0.7"), ("blog/", "0.8"), ("cursos/", "0.6"), (QUIZ_CAMINHO, "0.7"), (PRESENTE_CAMINHO, "0.7"), (GACNE["caminho"], "0.8")]
     u += [("blog/%s/" % p["slug"], "0.7") for p in POSTS]
     return u
 
@@ -2576,7 +2693,7 @@ def urls_do_site():
 def sitemap():
     linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for c, pr in urls_do_site():
-        lm = HOJE
+        lm = GACNE["atualizado"] if c == GACNE["caminho"] else HOJE
         if c.startswith("blog/") and c != "blog/":
             pp = POST[c.split("/")[1]]
             lm = pp.get("atualizado", pp.get("data", HOJE))
@@ -2622,6 +2739,7 @@ def llms():
     l += ["", "## Sobre a Dra. Adelaine Montel", "- [Trajetória, formação e registro](%s)" % absoluto("dra-adelaine-montel/"), "", "## Blog"]
     for p in POSTS:
         l.append("- [%s](%s): %s" % (p["titulo"], absoluto("blog/%s/" % p["slug"]), p.get("resumo", "")))
+    l += ["", "## Guia gratuito", "- [Guia de acne e oleosidade, com 15 dicas](%s): %s" % (absoluto(GACNE["caminho"]), GACNE["seo"]["description"])]
     l += ["", "## Cursos", "- [Cursos para profissionais](%s): %s" % (absoluto("cursos/"), "; ".join(c["nome"] for c in PAGS["programas-spa-cursos"]["cursos"]["cursos"]))]
     l += ["", "## Perguntas frequentes"]
     for q, a in faq_home():
@@ -2688,6 +2806,8 @@ def main():
     grava(QUIZ_CAMINHO + "index.html", pagina_quiz())
     grava(PRESENTE_CAMINHO + "index.html", pagina_presente())
     grava(GUIA_CAMINHO + "index.html", pagina_guia())
+    grava(GACNE["caminho"] + "index.html", pagina_guia_acne())
+    grava(GACNE["material"] + "index.html", pagina_guia_acne_material())
     antigo = os.path.join(RAIZ, "tratamentos", "saude-intestinal")
     if os.path.isdir(antigo):
         import shutil

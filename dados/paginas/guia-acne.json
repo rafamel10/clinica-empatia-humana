@@ -1,0 +1,88 @@
+{
+ "caminho": "guia-acne-e-oleosidade/",
+ "material": "guia-acne-e-oleosidade/material/",
+ "pdf": "assets/guias/15-dicas-acne-e-oleosidade.pdf",
+ "atualizado": "2026-12-15",
+ "seo": {
+  "title": "Acne e oleosidade: guia gratuito com 15 dicas | Empatia Humana",
+  "description": "Baixe grátis o guia da Dra. Adelaine Montel com 15 dicas para a pele com acne e oleosidade: rotina em casa, alimentação, hábitos e receitas passo a passo."
+ },
+ "h1": "15 dicas para melhorar a acne e <em>controlar a oleosidade</em>",
+ "intro": "Um guia prático da Dra. Adelaine Montel, com a rotina de casa, a alimentação e os hábitos que fazem diferença na pele. São 16 páginas, de graça.",
+ "itens": [
+  "6 cuidados com a pele para fazer em casa",
+  "Trocas simples na alimentação e na hidratação",
+  "Receitas passo a passo e indicações da Dra.",
+  "Um presente no final: limpeza de pele com até 30% de desconto"
+ ],
+ "botao": "Quero baixar o guia",
+ "sucesso": "Pronto! Seu guia está liberado.",
+ "privacidade": "Usamos seus dados para enviar o guia e, de vez em quando, dicas e novidades da clínica. Você pode pedir para sair quando quiser.",
+ "dicas": [
+  [
+   "Não esprema e lave com suavidade",
+   "Lave o rosto de 2 a 3 vezes ao dia com sabonete para pele mista ou oleosa, de preferência em gel, sem esfregar. Depois, passe um hidratante próprio para o seu tipo de pele."
+  ],
+  [
+   "Use protetor solar todos os dias",
+   "Prefira fórmulas oil free, em gel ou com toque seco. O sol escurece as manchas que a acne deixa."
+  ],
+  [
+   "Limpe o celular e tire a mão do rosto",
+   "A tela encosta na pele várias vezes por dia. Passe álcool 70% sempre que ela estiver oleosa."
+  ]
+ ],
+ "graus": [
+  [
+   "Grau 1, comedônica",
+   "Cravos abertos e fechados."
+  ],
+  [
+   "Grau 2, papulopustulosa",
+   "Cravos com espinhas, algumas com pus."
+  ],
+  [
+   "Grau 3, nódulo-cística",
+   "Surgem nódulos maiores e mais profundos."
+  ],
+  [
+   "Grau 4, conglobata",
+   "Formação de abscessos e fístulas."
+  ],
+  [
+   "Grau 5, fulminans",
+   "Forma rara, que afeta o estado geral e exige internação."
+  ]
+ ],
+ "faq": [
+  [
+   "O guia é gratuito mesmo?",
+   "É. Você preenche nome, WhatsApp e e-mail e o material é liberado na hora, em PDF, para ler no celular ou salvar."
+  ],
+  [
+   "Quem tem pele oleosa precisa de hidratante?",
+   "Precisa. O ideal é um produto próprio para pele mista ou oleosa, usado depois de cada lavagem."
+  ],
+  [
+   "Posso espremer cravos e espinhas em casa?",
+   "Não é o indicado. Espremer aumenta a inflamação e pode deixar manchas e marcas. A extração de cravos é feita na [limpeza de pele](tratamentos/limpeza-de-pele/), depois de uma avaliação."
+  ],
+  [
+   "Quando procurar um dermatologista?",
+   "Quando aparecem nódulos, lesões profundas e doloridas ou cicatrizes, que são os graus 3, 4 e 5. O guia complementa o tratamento, não substitui."
+  ],
+  [
+   "Onde fazer limpeza de pele em Canaã dos Carajás?",
+   "Na Clínica Empatia Humana, no Centro. A sessão dura cerca de 2 horas e é feita depois de uma avaliação gratuita da pele."
+  ]
+ ],
+ "whatsapp_msg": "Olá! Baixei o guia das 15 dicas para acne no site e quero agendar minha limpeza de pele com o desconto.",
+ "convite_servicos": [
+  "limpeza-de-pele",
+  "peeling-de-cristal-e-ozonizado",
+  "peeling-quimico"
+ ],
+ "convite_posts": [
+  "limpeza-de-pele-de-quanto-em-quanto-tempo"
+ ]
+}
