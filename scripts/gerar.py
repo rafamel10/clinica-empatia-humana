@@ -337,7 +337,7 @@ def schema_clinica():
         "image": [absoluto("assets/img/fachada-inteira.jpg"), absoluto("assets/img/recepcao.jpg"), absoluto("assets/img/adelaine-retrato.jpg")],
         "telephone": "+55 94 99118-2268",
         "priceRange": "$$",
-        "address": {"@type": "PostalAddress", "streetAddress": S["endereco"], "addressLocality": S["cidade"], "addressRegion": S["uf"], "addressCountry": "BR"},
+        "address": {"@type": "PostalAddress", "streetAddress": S["endereco"], "addressLocality": S["cidade"], "addressRegion": S["uf"], "postalCode": S["cep"], "addressCountry": "BR"},
         "geo": {"@type": "GeoCoordinates", "latitude": S["geo"][0], "longitude": S["geo"][1]},
         "hasMap": S["maps_cid"],
         "areaServed": [{"@type": "City", "name": c} for c in S["regiao"]],
@@ -547,7 +547,7 @@ def cabecalho(atual=""):
 <header class="topo">
   <div class="topo__barra">
     <a class="marca" href="{home}" aria-label="Empatia Humana, página inicial">
-      <img class="marca__simbolo" src="{base}assets/img/simbolo-branco.webp" width="46" height="44" alt="">
+      <img class="marca__simbolo" src="{base}assets/img/simbolo-branco.webp" width="46" height="44" alt="Símbolo da Empatia Humana">
       <img class="marca__nome" src="{base}assets/img/nome-branco.webp" width="{lw}" height="{lh}" alt="Empatia Humana, conceito em estética integrativa">
     </a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -606,7 +606,7 @@ def rodape():
   <div class="largura">
     <div class="rodape__grade">
       <div class="rodape__marca">
-        <p class="rodape__logo"><img src="{base}assets/img/simbolo-branco.webp" width="46" height="44" alt=""><img src="{base}assets/img/nome-branco.webp" width="{lw}" height="{lh}" alt="Empatia Humana"></p>
+        <p class="rodape__logo"><img src="{base}assets/img/simbolo-branco.webp" width="46" height="44" alt="Símbolo da Empatia Humana"><img src="{base}assets/img/nome-branco.webp" width="{lw}" height="{lh}" alt="Empatia Humana"></p>
         <p class="rodape__lema">{lema}</p>
       </div>
       <div>
@@ -660,7 +660,7 @@ def janela_contato():
     return """<dialog class="modal" id="modal-agendar" aria-label="Seus dados para falar com a clínica">
   <div class="modal__caixa">
     <button class="modal__fechar" type="button" data-fechar-form aria-label="Fechar">&times;</button>
-    <div class="modal__topo"><img src="{base}assets/img/adelaine-avatar.webp" width="56" height="56" alt="" loading="lazy"><p>Atendimento da equipe da Dra. Adelaine Montel, no Centro de Canaã dos Carajás.</p></div>
+    <div class="modal__topo"><img src="{base}assets/img/adelaine-avatar.webp" width="56" height="56" alt="Dra. Adelaine Montel" loading="lazy"><p>Atendimento da equipe da Dra. Adelaine Montel, no Centro de Canaã dos Carajás.</p></div>
     {form}
   </div>
 </dialog>""".format(base=BASE, form=form)
@@ -671,7 +671,7 @@ def popup_saida():
     return """<dialog class="saida" id="saida" aria-labelledby="saida-titulo">
   <div class="saida__caixa">
     <button class="modal__fechar saida__fechar" type="button" data-saida-fechar aria-label="Fechar">&times;</button>
-    <figure class="saida__foto"><img src="{img}" width="540" height="810" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="saida__foto"><img src="{img}" width="540" height="810" alt="Dra. Adelaine Montel, biomédica esteta da Clínica Empatia Humana" loading="lazy" decoding="async"></figure>
     <div class="saida__texto">
       <p class="rotulo">Antes de ir</p>
       <p class="saida__titulo" id="saida-titulo">Descubra o tratamento <em>ideal para você</em></p>
@@ -826,7 +826,7 @@ def foto_post(p, classe, sizes, capa=False):
     base = link("assets/img/%s" % img)
     return '<img class="%s" src="%s%s.webp" srcset="%s-640.webp 640w, %s.webp 1200w" sizes="%s" width="%s" height="%s" alt="%s" %s>' % (
         classe, base, "" if capa else "-640", base, base, sizes, 1200 if capa else 640, 800 if capa else 427,
-        esc(p.get("imagem_alt", "")) if capa else "", 'fetchpriority="high" decoding="async"' if capa else 'loading="lazy" decoding="async"')
+        esc(p.get("imagem_alt", "")), 'fetchpriority="high" decoding="async"' if capa else 'loading="lazy" decoding="async"')
 
 
 def card_post(p, tag="h3", destaque=False):
@@ -1133,11 +1133,11 @@ def local_v2(foto_nome="fachada-inteira", foto_alt="Fachada da Clínica Empatia 
       <address>{end}<br>{bairro}, {cidade} ({uf})</address>
       {horas}
       <p class="local-v2__nota">{nota}</p>
-      <p><a class="link-acao" href="{maps}" target="_blank" rel="noopener">Como chegar</a></p>
+      <p><a class="link-acao" href="{maps}" target="_blank" rel="noopener">Como chegar</a> · <a class="link-acao" href="{perfil}" target="_blank" rel="noopener">Ver no Google Maps</a></p>
     </div>
   </div>
 </section>""".format(embed=esc(S["maps_embed"]), img=foto(foto_nome, foto_alt), t=L["titulo"],
-                     end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"], horas=horarios_dl(), nota=esc(L["nota"]), maps=esc(S["maps"]))
+                     end=esc(S["endereco"]), bairro=S["bairro"], cidade=S["cidade"], uf=S["uf"], horas=horarios_dl(), nota=esc(L["nota"]), maps=esc(S["maps"]), perfil=esc(S["maps_cid"]))
 
 
 def pagina_quiz():
@@ -1287,7 +1287,7 @@ def pagina_home():
       {rot}
       <h1 id="hero-titulo">{h1}</h1>
       <p class="hero__sub">{sub}</p>
-      <p class="hero__dra-linha"><img src="{base}assets/img/adelaine-avatar.webp" width="48" height="48" alt=""><span><strong>Dra. Adelaine Montel</strong>Biomédica esteta · CRBM 4ª Região nº 1437</span></p>
+      <p class="hero__dra-linha"><img src="{base}assets/img/adelaine-avatar.webp" width="48" height="48" alt="Foto da Dra. Adelaine Montel"><span><strong>Dra. Adelaine Montel</strong>Biomédica esteta · CRBM 4ª Região nº 1437</span></p>
       <div class="hero__acoes">{cta}</div>
       <p class="hero__prova"><a href="#depoimentos"><span class="estrelas" aria-hidden="true">★★★★★</span> Nota 5,0 no Google</a><span class="hero__prova-extra">Leva 20 segundos, sem compromisso</span></p>
       {microprova}
@@ -1365,7 +1365,7 @@ def pagina_home():
     </div>
     <div class="cabeca"><h2 id="dep-titulo">{p_t}</h2><p>{p_sub}</p></div>
     <ul class="avaliacoes dep-v2">{deps}</ul>
-    <p class="centro"><a class="link-acao" href="{p_l}">{p_lt}</a></p>
+    <p class="centro"><a class="link-acao" href="{p_l}">{p_lt}</a> · <a class="link-acao" href="{g_todas}" target="_blank" rel="noopener">Ver todas as {g_n} avaliações no Google</a></p>
   </div>
 </section>
 
@@ -1384,7 +1384,7 @@ def pagina_home():
         c_t=C["titulo"], passos=passos_v2(C["passos"]), k_t=esc(consulta["titulo"]), k_x=esc(consulta["texto"]), k_p=esc(consulta["preco"]), k_l=link(consulta["link"]), k_lt=esc(consulta["link_texto"]),
         c_cta=botao_agendar(C["cta"], "home_comecar", H["whatsapp_msg"]),
         d_foto=foto("ensaio/dra-bracos-cruzados", "Dra. Adelaine Montel de braços cruzados, sorrindo, na clínica"), d_rot=esc(D["rotulo"]), d_t=D["titulo"], d_n=esc(D["nome"]), d_c=esc(D["cargo"]), d_topicos=lista_check(D["topicos"]), d_l=link(D["link"]), d_lt=esc(D["link_texto"]),
-        nota=S["nota_google"], p_t=PR["titulo"], p_sub=esc(PR["sub"]), deps=lista_avaliacoes(3, primeiro=PR["destaque"]), p_l=link(PR["link"]), p_lt=esc(PR["link_texto"]),
+        nota=S["nota_google"], p_t=PR["titulo"], p_sub=esc(PR["sub"]), deps=lista_avaliacoes(6, primeiro=PR["destaque"]), p_l=link(PR["link"]), p_lt=esc(PR["link_texto"]), g_todas=esc(S["maps_cid"]), g_n=S["avaliacoes_google"],
         local=local_v2(), duvidas=secao_duvidas(faq, 'Antes de dar o <em>primeiro passo</em>', abrir_primeira=False),
         final=faixa_final_v2(),
     )
@@ -1962,13 +1962,14 @@ def pagina_cursos():
     faq = [(x["p"], x["r"]) for x in C["faq"]]
     cursos = "".join("""<article class="cartao-info curso">
   <h2>{n}</h2>
-  <p class="curso__preco">{p}</p>
+  {dt}<p class="curso__preco">{p}</p>
   <p>{t}</p>
   <h3>Para quem é</h3>
   {pq}
   <div class="hero__acoes">{b}</div>
 </article>""".format(n=esc(c["nome"]), p=esc(c["preco"]), t=esc(c["texto"]), pq=lista_check(c["para_quem"]),
-                     b=botao_agendar("Quero saber das próximas turmas", "cursos", C["whatsapp_msg"])) for c in C["cursos"])
+                     dt=('<p class="curso__data"><strong>%s</strong></p>\n  ' % esc(c["data"])) if c.get("data") else "",
+                     b=('<a class="botao" href="%s">%s</a>' % (esc(c["link"]), esc(c["link_texto"]))) if c.get("link") else botao_agendar("Quero saber das próximas turmas", "cursos", C["whatsapp_msg"])) for c in C["cursos"])
     corpo = """
 {cabeca}
 <section class="secao secao--branca">
@@ -1981,7 +1982,7 @@ def pagina_cursos():
 """.format(cabeca=cabeca_pagina([("Início", ""), ("Cursos", caminho)], "Para profissionais", esc(C["h1"]), esc(C["sub"])),
            cursos=cursos, trats=link("tratamentos/"), duvidas=secao_duvidas(faq, "Dúvidas sobre <em>o curso</em>", ident="faq", interesse="cursos para profissionais"))
     grafo = [schema_pagina(caminho, C["h1"])]
-    grafo += [{"@type": "Course", "name": c["nome"], "description": c["texto"], "inLanguage": "pt-BR", "provider": {"@id": absoluto("#clinica")}} for c in C["cursos"]]
+    grafo += [dict({"@type": "Course", "name": c["nome"], "description": c["texto"], "inLanguage": "pt-BR", "provider": {"@id": absoluto("#clinica")}}, **({"url": c["link"]} if c.get("link") else {})) for c in C["cursos"]]
     grafo += [schema_clinica(), schema_site(), schema_faq(faq), schema_migalhas([("Início", ""), ("Cursos", caminho)])]
     h = head(C["seo"]["title"], C["seo"]["description"], caminho, grafo)
     return pagina(h, corpo, interesse="cursos para profissionais", data_pagina="cursos")
@@ -2121,7 +2122,7 @@ def pagina_post(p):
       <p class="post__cat">{cat}</p>
       <h1>{titulo}</h1>
       <div class="post__autor">
-        <img src="{base}assets/img/adelaine-avatar.webp" width="48" height="48" alt="" loading="lazy">
+        <img src="{base}assets/img/adelaine-avatar.webp" width="48" height="48" alt="Foto da Dra. Adelaine Montel" loading="lazy">
         <p>Por <a href="{sobre}">Dra. Adelaine Montel</a>, biomédica esteta e ozonioterapeuta (CRBM 1437)<br><span>{data} · {tl} min de leitura</span></p>
       </div>
       {capa}

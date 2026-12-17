@@ -218,12 +218,25 @@
  },
  "cursos": {
   "seo": {
-   "title": "Curso de Limpeza de Pele em Canaã dos Carajás",
-   "description": "Curso de Limpeza de Pele da Clínica Empatia Humana, em Canaã dos Carajás: curso prático, com técnica e biossegurança. R$ 1.550. Turmas pelo WhatsApp."
+   "title": "Cursos para profissionais em Canaã dos Carajás | Empatia Humana",
+   "description": "Cursos presenciais da Clínica Empatia Humana em Canaã dos Carajás: Saúde Intestinal e Disbiose em 9/1/2027 com a Dra. Adelaine Montel, e Curso de Limpeza de Pele."
   },
-  "h1": "Curso de Limpeza de Pele em Canaã dos Carajás",
-  "sub": "Curso prático para quem quer oferecer limpeza de pele com técnica, biossegurança e confiança. As datas das próximas turmas são informadas pelo WhatsApp.",
+  "h1": "Cursos para profissionais em Canaã dos Carajás",
+  "sub": "Cursos presenciais com a Dra. Adelaine Montel. A próxima turma é a de Saúde Intestinal e Disbiose, no sábado, 9 de janeiro de 2027.",
   "cursos": [
+   {
+    "nome": "Curso Saúde Intestinal e Disbiose",
+    "data": "Sábado, 9 de janeiro de 2027, das 8h às 18h · inscrições até 2 de janeiro",
+    "preco": "R$ 497 no PIX ou 5x de R$ 109,90 para os 5 primeiros inscritos; depois, R$ 697",
+    "texto": "Curso presencial de 10 horas com a Dra. Adelaine Montel, em Canaã dos Carajás, para investigar desequilíbrios intestinais e discutir condutas no consultório. Inclui material didático, certificado e o Kit Disbiose Zero.",
+    "para_quem": [
+     "Profissionais da saúde e da estética que atendem pacientes com queixas intestinais.",
+     "Quem quer olhar para o intestino na abordagem integrativa.",
+     "Quem quer discutir casos e condutas de perto com a Dra. Adelaine."
+    ],
+    "link": "https://cursos.empatiahumana.com.br/saude-intestinal-e-disbiose/",
+    "link_texto": "Ver o curso e garantir a vaga"
+   },
    {
     "nome": "Curso de Limpeza de Pele",
     "preco": "R$ 1.550",
@@ -236,6 +249,10 @@
    }
   ],
   "faq": [
+   {
+    "p": "Quando é o Curso Saúde Intestinal e Disbiose?",
+    "r": "No sábado, 9 de janeiro de 2027, das 8h às 18h, em Canaã dos Carajás, com inscrições até 2 de janeiro. Os detalhes e a inscrição estão na página do curso."
+   },
    {
     "p": "Quanto custa o Curso de Limpeza de Pele?",
     "r": "O Curso de Limpeza de Pele da Empatia Humana custa R$ 1.550. O que está incluído no valor e as condições de inscrição são informados pelo WhatsApp da clínica."
